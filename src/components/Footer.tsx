@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { MapPin, MessageCircle } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { DEFAULT_ASSESSMENT_WA_URL } from "@/lib/whatsapp";
@@ -95,6 +96,9 @@ export function Footer() {
             <a href="#dokumentasi" className="hover:text-[#F8F6F0]">
               Dokumentasi
             </a>
+            <Link href="/portal" className="hover:text-[#F8F6F0]">
+              Portal Klien
+            </Link>
           </div>
         </div>
       </div>

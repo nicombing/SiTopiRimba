@@ -1,0 +1,94 @@
+import React, { Suspense } from "react";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+import { PageSkeleton, SetupNotice } from "@/components/portal/ui";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { isStaff, listProjects, requireUser } from "@/lib/portal/data";
+import {
+  formatDate,
+  PROJECT_STATUS_LABELS,
+  progressPercent,
+  SERVICE_LABELS,
+} from "@/lib/portal/format";
+
+export default function PortalHomePage() {
+  if (!isSupabaseConfigured) return <SetupNotice />;
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <ProjectList />
+    </Suspense>
+  );
+}
+
+async function ProjectList() {
+  const user = await requireUser();
+  const projects = await listProjects();
+
+  if (projects.length === 1) redirect(`/portal/${projects[0].id}`);
+
+  if (projects.length === 0) {
+    const staff = await isStaff(user.phone);
+    return (
+      <div className="rounded-2xl border border-[#1B3B2B]/15 bg-white p-6 sm:p-8">
+        <h1 className="font-serif text-2xl font-semibold text-[#1B3B2B]">
+          Belum ada proyek
+        </h1>
+        <p className="mt-2 max-w-prose text-sm leading-relaxed text-[#4B5563]">
+          Nomor +{user.phone} belum terhubung ke kontrak apa pun. Jika Anda
+          sudah menandatangani kontrak, hubungi kami lewat WhatsApp agar nomor
+          ini didaftarkan ke proyek Anda.
+        </p>
+        {staff && (
+          <Link
+            href="/admin"
+            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#1B3B2B] hover:underline"
+          >
+            Buka panel admin <ArrowRight className="h-4 w-4" />
+          </Link>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <h1 className="font-serif text-2xl font-semibold text-[#1B3B2B] sm:text-3xl">
+        Proyek Anda
+      </h1>
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+        {projects.map((p) => {
+          const pct = progressPercent(p.steps_done, p.steps_total);
+          return (
+            <li key={p.id}>
+              <Link
+                href={`/portal/${p.id}`}
+                className="block rounded-2xl border border-[#4A3525]/12 bg-white p-5 shadow-[0_2px_12px_rgba(27,59,43,0.04)] transition-shadow hover:shadow-[0_8px_24px_rgba(27,59,43,0.08)]"
+              >
+                <p className="text-xs font-semibold text-[#4A3525]">
+                  Layanan {p.service_type} · {PROJECT_STATUS_LABELS[p.status]}
+                </p>
+                <h2 className="mt-1 font-serif text-xl font-semibold text-[#1B3B2B]">
+                  {p.plot_name}
+                </h2>
+                <p className="mt-1 text-sm text-[#4B5563]">
+                  {SERVICE_LABELS[p.service_type].name}
+                </p>
+                <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#1B3B2B]/10">
+                  <div
+                    className="h-full rounded-full bg-[#1B3B2B]"
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
+                <p className="mt-2 text-xs text-[#4B5563]">
+                  {p.steps_done}/{p.steps_total} tahap · kunjungan berikutnya{" "}
+                  {formatDate(p.next_visit_date)}
+                </p>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
