@@ -93,6 +93,9 @@ export function Footer() {
             <a href="#layanan" className="hover:text-[#F8F6F0]">
               Layanan
             </a>
+            <a href="#profil" className="hover:text-[#F8F6F0]">
+              Profil
+            </a>
             <a href="#dokumentasi" className="hover:text-[#F8F6F0]">
               Dokumentasi
             </a>

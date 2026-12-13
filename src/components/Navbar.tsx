@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { label: "Masalah Kebun", href: "#masalah-kebun" },
   { label: "Cara Kerja", href: "#cara-kerja" },
   { label: "Layanan", href: "#layanan" },
+  { label: "Profil", href: "#profil" },
   { label: "Dokumentasi", href: "#dokumentasi" },
 ];
 
@@ -50,7 +51,7 @@ export function Navbar() {
         </a>
 
         {/* Desktop Nav */}
-        <nav aria-label="Navigasi Utama" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Navigasi Utama" className="hidden items-center gap-6 lg:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -80,7 +81,7 @@ export function Navbar() {
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
             aria-label={isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#1B3B2B]/15 text-[#1B3B2B] transition-colors hover:bg-[#1B3B2B]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B2B] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#1B3B2B]/15 text-[#1B3B2B] transition-colors hover:bg-[#1B3B2B]/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B3B2B] lg:hidden"
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -97,7 +98,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-[#1B3B2B]/10 bg-[#F8F6F0] md:hidden"
+            className="overflow-hidden border-t border-[#1B3B2B]/10 bg-[#F8F6F0] lg:hidden"
           >
             <div className="flex flex-col space-y-1 px-4 pt-3 pb-5">
               {NAV_LINKS.map((link) => (

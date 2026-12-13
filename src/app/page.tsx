@@ -4,6 +4,7 @@ import { HeroSection } from "@/components/HeroSection";
 import { ProblemSection } from "@/components/ProblemSection";
 import { WorkflowSection } from "@/components/WorkflowSection";
 import { ServicesSection } from "@/components/ServicesSection";
+import { ProfileSection } from "@/components/ProfileSection";
 import { ProofSection } from "@/components/ProofSection";
 import { WhatsAppBuilderSection } from "@/components/WhatsAppBuilderSection";
 import { Footer } from "@/components/Footer";
@@ -26,6 +27,7 @@ export default function HomePage() {
         <ProblemSection />
         <WorkflowSection />
         <ServicesSection />
+        <ProfileSection />
         <ProofSection />
         <WhatsAppBuilderSection />
       </main>
