@@ -40,8 +40,15 @@ function refresh(projectId: string) {
 export async function createProject(formData: FormData) {
   await requireAdmin();
 
-  const phone = normalizePhone(text(formData, "client_phone"));
-  if (!phone) throw new Error("Nomor WhatsApp klien tidak valid");
+  const email = text(formData, "client_email").toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error("Alamat email klien tidak valid");
+  }
+  const phoneInput = text(formData, "client_phone");
+  const phone = phoneInput ? normalizePhone(phoneInput) : null;
+  if (phoneInput && !phone) {
+    throw new Error("Nomor WhatsApp klien tidak valid");
+  }
   const service = text(formData, "service_type");
   if (service !== "1A" && service !== "1B") {
     throw new Error("Jenis layanan tidak valid");
@@ -61,6 +68,7 @@ export async function createProject(formData: FormData) {
     .from("projects")
     .insert({
       client_name: clientName,
+      client_email: email,
       client_phone: phone,
       plot_name: plotName,
       location,

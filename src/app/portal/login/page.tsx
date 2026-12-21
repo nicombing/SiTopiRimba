@@ -6,7 +6,7 @@ import { LoginForm } from "./LoginForm";
 export default function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string; error?: string }>;
 }) {
   if (!isSupabaseConfigured) return <SetupNotice />;
   return (
@@ -19,13 +19,13 @@ export default function LoginPage({
 async function Login({
   searchParams,
 }: {
-  searchParams: Promise<{ next?: string }>;
+  searchParams: Promise<{ next?: string; error?: string }>;
 }) {
-  const { next } = await searchParams;
+  const { next, error } = await searchParams;
   // Only allow same-site redirects into the portal or admin areas.
   const safeNext =
     next && /^\/(portal|admin)(\/|$)/.test(next) && !next.startsWith("//")
       ? next
       : "/portal";
-  return <LoginForm next={safeNext} />;
+  return <LoginForm next={safeNext} initialError={error === "link_invalid"} />;
 }

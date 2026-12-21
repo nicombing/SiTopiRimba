@@ -59,7 +59,8 @@ async function Content({
       <div>
         <ProjectOverview project={project} steps={steps} />
         <p className="mt-3 text-xs text-[#4B5563]">
-          Klien: {project.client_name} · +{project.client_phone}
+          Klien: {project.client_name} · {project.client_email}
+          {project.client_phone ? ` · +${project.client_phone}` : ""}
         </p>
       </div>
 

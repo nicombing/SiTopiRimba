@@ -44,7 +44,7 @@ export function AppShell({
 async function HeaderUser({ area }: { area: "portal" | "admin" }) {
   const user = await getUser();
   if (!user) return null;
-  const staff = await isStaff(user.phone);
+  const staff = await isStaff(user.email);
 
   return (
     <div className="flex items-center gap-2 sm:gap-4">
@@ -57,7 +57,7 @@ async function HeaderUser({ area }: { area: "portal" | "admin" }) {
         </Link>
       )}
       <span className="hidden text-xs text-[#4B5563] sm:inline">
-        +{user.phone}
+        {user.email}
       </span>
       <form action={signOut}>
         <button

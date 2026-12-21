@@ -6,7 +6,8 @@ export type InvoiceStatus = "unpaid" | "paid" | "void";
 export interface Project {
   id: string;
   client_name: string;
-  client_phone: string;
+  client_email: string;
+  client_phone: string | null;
   plot_name: string;
   location: string;
   altitude_masl: number | null;

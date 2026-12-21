@@ -26,13 +26,13 @@ export async function requireUser() {
   return user;
 }
 
-export async function isStaff(phone: string | undefined): Promise<boolean> {
-  if (!phone) return false;
+export async function isStaff(email: string | undefined): Promise<boolean> {
+  if (!email) return false;
   const supabase = await createClient();
   const { data } = await supabase
     .from("staff")
-    .select("phone")
-    .eq("phone", phone)
+    .select("id")
+    .ilike("email", email)
     .maybeSingle();
   return Boolean(data);
 }
@@ -40,7 +40,7 @@ export async function isStaff(phone: string | undefined): Promise<boolean> {
 /** Re-verifies admin access close to the data. Use in every admin page and action. */
 export async function requireAdmin() {
   const user = await requireUser();
-  if (!(await isStaff(user.phone))) redirect("/portal");
+  if (!(await isStaff(user.email))) redirect("/portal");
   return user;
 }
 

@@ -28,16 +28,16 @@ async function ProjectList() {
   if (projects.length === 1) redirect(`/portal/${projects[0].id}`);
 
   if (projects.length === 0) {
-    const staff = await isStaff(user.phone);
+    const staff = await isStaff(user.email);
     return (
       <div className="rounded-2xl border border-[#1B3B2B]/15 bg-white p-6 sm:p-8">
         <h1 className="font-serif text-2xl font-semibold text-[#1B3B2B]">
           Belum ada proyek
         </h1>
         <p className="mt-2 max-w-prose text-sm leading-relaxed text-[#4B5563]">
-          Nomor +{user.phone} belum terhubung ke kontrak apa pun. Jika Anda
-          sudah menandatangani kontrak, hubungi kami lewat WhatsApp agar nomor
-          ini didaftarkan ke proyek Anda.
+          Email <strong>{user.email}</strong> belum terhubung ke kontrak apa
+          pun. Jika Anda sudah menandatangani kontrak, hubungi kami lewat
+          WhatsApp agar alamat email ini didaftarkan ke proyek Anda.
         </p>
         {staff && (
           <Link

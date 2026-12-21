@@ -48,7 +48,9 @@ async function AdminProjects() {
                   <div className="min-w-0">
                     <p className="font-medium text-[#1F2937]">{p.plot_name}</p>
                     <p className="text-xs text-[#4B5563]">
-                      {p.client_name} · +{p.client_phone} · {p.location}
+                      {p.client_name} · {p.client_email}
+                      {p.client_phone ? ` · +${p.client_phone}` : ""} ·{" "}
+                      {p.location}
                     </p>
                   </div>
                   <div className="text-right text-xs text-[#4B5563]">
@@ -76,7 +78,7 @@ async function AdminProjects() {
           Proyek Baru
         </h2>
         <p className="mt-1 text-sm text-[#4B5563]">
-          Klien bisa langsung masuk dengan nomor WhatsApp yang diisi di sini.
+          Klien bisa langsung masuk dengan alamat email yang diisi di sini.
           Tahapan terisi otomatis sesuai jenis layanan.
         </p>
         <form
@@ -90,14 +92,26 @@ async function AdminProjects() {
             <input id="client_name" name="client_name" required className={input} />
           </div>
           <div>
+            <label htmlFor="client_email" className={label}>
+              Email klien (untuk login portal)
+            </label>
+            <input
+              id="client_email"
+              name="client_email"
+              type="email"
+              required
+              placeholder="klien@email.com"
+              className={input}
+            />
+          </div>
+          <div>
             <label htmlFor="client_phone" className={label}>
-              WhatsApp klien
+              WhatsApp klien (opsional)
             </label>
             <input
               id="client_phone"
               name="client_phone"
               type="tel"
-              required
               placeholder="0812 3456 7890"
               className={input}
             />
