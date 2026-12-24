@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
 import { PageSkeleton, SetupNotice } from "@/components/portal/ui";
+import { formatUserIdentity } from "@/lib/auth-identifier";
 import { listProjects, requireAdmin } from "@/lib/portal/data";
 import {
   PROJECT_STATUS_LABELS,
@@ -48,7 +49,7 @@ async function AdminProjects() {
                   <div className="min-w-0">
                     <p className="font-medium text-[#1F2937]">{p.plot_name}</p>
                     <p className="text-xs text-[#4B5563]">
-                      {p.client_name} · {p.client_email}
+                      {p.client_name} · {formatUserIdentity(p.client_email)}
                       {p.client_phone ? ` · +${p.client_phone}` : ""} ·{" "}
                       {p.location}
                     </p>
@@ -78,8 +79,8 @@ async function AdminProjects() {
           Proyek Baru
         </h2>
         <p className="mt-1 text-sm text-[#4B5563]">
-          Klien bisa langsung masuk dengan alamat email yang diisi di sini.
-          Tahapan terisi otomatis sesuai jenis layanan.
+          Klien bisa langsung masuk dengan username atau email yang diisi di
+          sini. Tahapan terisi otomatis sesuai jenis layanan.
         </p>
         <form
           action={createProject}
@@ -93,14 +94,15 @@ async function AdminProjects() {
           </div>
           <div>
             <label htmlFor="client_email" className={label}>
-              Email klien (untuk login portal)
+              Username atau Email klien
             </label>
             <input
               id="client_email"
               name="client_email"
-              type="email"
+              type="text"
+              autoCapitalize="none"
               required
-              placeholder="klien@email.com"
+              placeholder="client1 atau klien@email.com"
               className={input}
             />
           </div>

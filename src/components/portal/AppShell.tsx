@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
 import { BrandMark } from "@/components/BrandMark";
+import { formatUserIdentity } from "@/lib/auth-identifier";
 import { getUser, isStaff } from "@/lib/portal/data";
 import { signOut } from "@/app/portal/actions";
 
@@ -57,7 +58,7 @@ async function HeaderUser({ area }: { area: "portal" | "admin" }) {
         </Link>
       )}
       <span className="hidden text-xs text-[#4B5563] sm:inline">
-        {user.email}
+        {formatUserIdentity(user.email)}
       </span>
       <form action={signOut}>
         <button

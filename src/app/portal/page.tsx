@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { PageSkeleton, SetupNotice } from "@/components/portal/ui";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { formatUserIdentity } from "@/lib/auth-identifier";
 import { isStaff, listProjects, requireUser } from "@/lib/portal/data";
 import {
   formatDate,
@@ -35,9 +36,10 @@ async function ProjectList() {
           Belum ada proyek
         </h1>
         <p className="mt-2 max-w-prose text-sm leading-relaxed text-[#4B5563]">
-          Email <strong>{user.email}</strong> belum terhubung ke kontrak apa
-          pun. Jika Anda sudah menandatangani kontrak, hubungi kami lewat
-          WhatsApp agar alamat email ini didaftarkan ke proyek Anda.
+          Akun <strong>{formatUserIdentity(user.email)}</strong> belum
+          terhubung ke kontrak apa pun. Jika Anda sudah menandatangani
+          kontrak, hubungi kami lewat WhatsApp agar akun ini didaftarkan ke
+          proyek Anda.
         </p>
         {staff && (
           <Link

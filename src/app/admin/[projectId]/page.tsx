@@ -8,6 +8,7 @@ import { StepTimeline } from "@/components/portal/StepTimeline";
 import { UpdateComposer } from "@/components/portal/UpdateComposer";
 import { UpdateFeed } from "@/components/portal/UpdateFeed";
 import { PageSkeleton, SectionTitle, SetupNotice } from "@/components/portal/ui";
+import { formatUserIdentity } from "@/lib/auth-identifier";
 import { getProjectDetail, requireAdmin } from "@/lib/portal/data";
 import { PROJECT_STATUS_LABELS, STEP_STATUS_LABELS } from "@/lib/portal/format";
 import type { StepStatus } from "@/lib/portal/types";
@@ -59,7 +60,8 @@ async function Content({
       <div>
         <ProjectOverview project={project} steps={steps} />
         <p className="mt-3 text-xs text-[#4B5563]">
-          Klien: {project.client_name} · {project.client_email}
+          Klien: {project.client_name} ·{" "}
+          {formatUserIdentity(project.client_email)}
           {project.client_phone ? ` · +${project.client_phone}` : ""}
         </p>
       </div>

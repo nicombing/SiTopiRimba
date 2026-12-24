@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { resolveLoginEmail } from "@/lib/auth-identifier";
 import { requireAdmin } from "@/lib/portal/data";
 import { normalizePhone } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/server";
@@ -40,9 +41,9 @@ function refresh(projectId: string) {
 export async function createProject(formData: FormData) {
   await requireAdmin();
 
-  const email = text(formData, "client_email").toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    throw new Error("Alamat email klien tidak valid");
+  const email = resolveLoginEmail(text(formData, "client_email"));
+  if (!email) {
+    throw new Error("Username atau alamat email klien tidak valid");
   }
   const phoneInput = text(formData, "client_phone");
   const phone = phoneInput ? normalizePhone(phoneInput) : null;

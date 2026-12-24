@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useState, useTransition } from "react";
-import { Mail, ArrowLeft } from "lucide-react";
+import { KeyRound, Mail, ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/browser";
+import { resolveLoginEmail } from "@/lib/auth-identifier";
 
-type Step = "email" | "sent";
+type Mode = "password" | "magic_link";
+type EmailStep = "email" | "sent";
 
 export function LoginForm({
   next,
@@ -13,10 +15,15 @@ export function LoginForm({
   next: string;
   initialError?: boolean;
 }) {
-  const [step, setStep] = useState<Step>("email");
+  const [mode, setMode] = useState<Mode>("password");
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [emailStep, setEmailStep] = useState<EmailStep>("email");
   const [emailInput, setEmailInput] = useState("");
-  const [email, setEmail] = useState("");
+  const [sentEmail, setSentEmail] = useState("");
   const [code, setCode] = useState("");
+
   const [error, setError] = useState<string | null>(
     initialError
       ? "Link masuk sudah kedaluwarsa atau tidak valid. Silakan kirim ulang."
@@ -24,7 +31,43 @@ export function LoginForm({
   );
   const [pending, startTransition] = useTransition();
 
-  const sendEmail = (e: React.FormEvent) => {
+  const signInWithPassword = (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    const resolvedEmail = resolveLoginEmail(identifier);
+    if (!resolvedEmail) {
+      setError("Masukkan username (mis. client1) atau alamat email yang valid.");
+      return;
+    }
+    if (!password) {
+      setError("Kata sandi wajib diisi.");
+      return;
+    }
+
+    startTransition(async () => {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signInWithPassword({
+        email: resolvedEmail,
+        password,
+      });
+      if (error) {
+        setError("Username/email atau kata sandi salah.");
+        return;
+      }
+
+      let destination = next;
+      if (next === "/portal") {
+        const { data: staffRow } = await supabase
+          .from("staff")
+          .select("id")
+          .maybeSingle();
+        if (staffRow) destination = "/admin";
+      }
+      window.location.assign(destination);
+    });
+  };
+
+  const sendMagicLink = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     const cleaned = emailInput.trim().toLowerCase();
@@ -46,8 +89,8 @@ export function LoginForm({
         setError("Email masuk belum bisa dikirim. Coba lagi sebentar lagi.");
         return;
       }
-      setEmail(cleaned);
-      setStep("sent");
+      setSentEmail(cleaned);
+      setEmailStep("sent");
     });
   };
 
@@ -57,7 +100,7 @@ export function LoginForm({
     startTransition(async () => {
       const supabase = createClient();
       const { error } = await supabase.auth.verifyOtp({
-        email,
+        email: sentEmail,
         token: code.trim(),
         type: "email",
       });
@@ -65,21 +108,117 @@ export function LoginForm({
         setError("Kode salah atau sudah kedaluwarsa.");
         return;
       }
-      // Full navigation so Server Components see the new session cookie.
       window.location.assign(next);
     });
   };
 
   return (
     <div className="mx-auto w-full max-w-md rounded-2xl border border-[#1B3B2B]/15 bg-white p-6 shadow-sm sm:p-8">
-      {step === "email" ? (
-        <form onSubmit={sendEmail} noValidate>
+      <div
+        role="tablist"
+        aria-label="Metode masuk"
+        className="mb-6 grid grid-cols-2 rounded-xl bg-[#F8F6F0] p-1"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "password"}
+          onClick={() => {
+            setMode("password");
+            setError(null);
+          }}
+          className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
+            mode === "password"
+              ? "bg-[#1B3B2B] text-[#F8F6F0] shadow-xs"
+              : "text-[#4B5563] hover:text-[#1B3B2B]"
+          }`}
+        >
+          Username &amp; Sandi
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "magic_link"}
+          onClick={() => {
+            setMode("magic_link");
+            setError(null);
+          }}
+          className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
+            mode === "magic_link"
+              ? "bg-[#1B3B2B] text-[#F8F6F0] shadow-xs"
+              : "text-[#4B5563] hover:text-[#1B3B2B]"
+          }`}
+        >
+          Link Email
+        </button>
+      </div>
+
+      {mode === "password" ? (
+        <form onSubmit={signInWithPassword} noValidate>
           <h1 className="font-serif text-2xl font-semibold text-[#1B3B2B]">
-            Masuk ke Portal Klien
+            Masuk ke Portal SiTopiRimba
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
-            Masukkan alamat email yang Anda daftarkan saat kontrak. Kami kirim
-            link dan kode masuk tanpa kata sandi ke email Anda.
+            Gunakan username dan kata sandi akun klien atau tim lapangan.
+          </p>
+
+          <label
+            htmlFor="identifier"
+            className="mt-6 block text-sm font-semibold text-[#1B3B2B]"
+          >
+            Username atau Email
+          </label>
+          <input
+            id="identifier"
+            type="text"
+            autoCapitalize="none"
+            autoCorrect="off"
+            autoComplete="username"
+            value={identifier}
+            onChange={(e) => setIdentifier(e.target.value)}
+            placeholder="client1 atau pekerja1"
+            className="mt-2 block w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-4 py-3 text-base text-[#1F2937] focus:border-[#1B3B2B] focus:bg-white focus:ring-2 focus:ring-[#1B3B2B]/15 focus:outline-none"
+          />
+
+          <label
+            htmlFor="password"
+            className="mt-4 block text-sm font-semibold text-[#1B3B2B]"
+          >
+            Kata Sandi
+          </label>
+          <input
+            id="password"
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="••••••••"
+            className="mt-2 block w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-4 py-3 text-base text-[#1F2937] focus:border-[#1B3B2B] focus:bg-white focus:ring-2 focus:ring-[#1B3B2B]/15 focus:outline-none"
+          />
+
+          {error && (
+            <p role="alert" className="mt-3 text-sm text-[#9A3412]">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={pending}
+            className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#1B3B2B] px-6 py-3.5 text-sm font-bold text-[#F8F6F0] transition-colors hover:bg-[#11261C] disabled:opacity-60"
+          >
+            <KeyRound className="h-4 w-4" aria-hidden="true" />
+            {pending ? "Memeriksa…" : "Masuk"}
+          </button>
+        </form>
+      ) : emailStep === "email" ? (
+        <form onSubmit={sendMagicLink} noValidate>
+          <h1 className="font-serif text-2xl font-semibold text-[#1B3B2B]">
+            Masuk dengan Link Email
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
+            Masukkan alamat email yang terdaftar saat kontrak. Kami kirim link
+            masuk tanpa kata sandi ke email Anda.
           </p>
 
           <label
@@ -119,7 +258,7 @@ export function LoginForm({
           <button
             type="button"
             onClick={() => {
-              setStep("email");
+              setEmailStep("email");
               setCode("");
               setError(null);
             }}
@@ -132,8 +271,8 @@ export function LoginForm({
             Cek kotak masuk Anda
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
-            Kami mengirim email ke <strong>{email}</strong>. Klik link masuk di
-            email tersebut, atau masukkan kode OTP jika tersedia.
+            Kami mengirim email ke <strong>{sentEmail}</strong>. Klik link masuk
+            di email tersebut, atau masukkan kode OTP jika tersedia.
           </p>
 
           <label
