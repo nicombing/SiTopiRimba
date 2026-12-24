@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import { PageSkeleton, SetupNotice } from "@/components/portal/ui";
 import { formatUserIdentity } from "@/lib/auth-identifier";
 import { listProjects, requireAdmin } from "@/lib/portal/data";
@@ -140,10 +141,21 @@ async function AdminProjects() {
             <label htmlFor="service_type" className={label}>
               Jenis layanan
             </label>
-            <select id="service_type" name="service_type" required className={input}>
-              <option value="1A">1A · Pembibitan &amp; Persiapan Lahan</option>
-              <option value="1B">1B · Perawatan Kebun Sampai Panen</option>
-            </select>
+            <div className="relative mt-1.5">
+              <select
+                id="service_type"
+                name="service_type"
+                required
+                className="block w-full appearance-none rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 py-2.5 pr-9 pl-3 text-sm text-[#1F2937] focus:border-[#1B3B2B] focus:bg-white focus:ring-2 focus:ring-[#1B3B2B]/15 focus:outline-none"
+              >
+                <option value="1A">1A · Pembibitan &amp; Persiapan Lahan</option>
+                <option value="1B">1B · Perawatan Kebun Sampai Panen</option>
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#4A3525]"
+                aria-hidden="true"
+              />
+            </div>
           </div>
           <div>
             <label htmlFor="field_lead" className={label}>

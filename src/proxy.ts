@@ -8,6 +8,21 @@ import { supabaseAnonKey, supabaseUrl } from "@/lib/supabase/env";
 export async function proxy(request: NextRequest) {
   if (!supabaseUrl || !supabaseAnonKey) return NextResponse.next();
 
+  const { pathname } = request.nextUrl;
+  const isLogin = pathname === "/portal/login";
+  const hasSessionCookie = request.cookies
+    .getAll()
+    .some((c) => c.name.startsWith("sb-") && c.name.includes("auth-token"));
+
+  // Fast path: avoid a Supabase Auth network round-trip when no session cookie exists.
+  if (!hasSessionCookie) {
+    if (isLogin) return NextResponse.next();
+    const url = request.nextUrl.clone();
+    url.pathname = "/portal/login";
+    url.search = `?next=${encodeURIComponent(pathname)}`;
+    return NextResponse.redirect(url);
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
@@ -28,9 +43,6 @@ export async function proxy(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-
-  const { pathname } = request.nextUrl;
-  const isLogin = pathname === "/portal/login";
 
   if (!user && !isLogin) {
     const url = request.nextUrl.clone();

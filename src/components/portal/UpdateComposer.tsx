@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useTransition } from "react";
-import { Camera, X } from "lucide-react";
+import { Camera, ChevronDown, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/browser";
 import { postUpdate } from "@/app/admin/actions";
 
@@ -105,19 +105,25 @@ export function UpdateComposer({
           <label htmlFor="update-step" className="text-sm font-semibold text-[#1B3B2B]">
             Terkait tahap (opsional)
           </label>
-          <select
-            id="update-step"
-            value={stepId}
-            onChange={(e) => setStepId(e.target.value)}
-            className="mt-2 block w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2.5 text-sm"
-          >
-            <option value="">— Umum —</option>
-            {steps.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.title}
-              </option>
-            ))}
-          </select>
+          <div className="relative mt-2">
+            <select
+              id="update-step"
+              value={stepId}
+              onChange={(e) => setStepId(e.target.value)}
+              className="block w-full appearance-none rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 py-2.5 pr-9 pl-3 text-sm text-[#1F2937] focus:border-[#1B3B2B] focus:bg-white focus:ring-2 focus:ring-[#1B3B2B]/15 focus:outline-none"
+            >
+              <option value="">— Umum —</option>
+              {steps.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.title}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#4A3525]"
+              aria-hidden="true"
+            />
+          </div>
         </div>
         <div>
           <span className="text-sm font-semibold text-[#1B3B2B]">

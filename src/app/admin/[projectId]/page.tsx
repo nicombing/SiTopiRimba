@@ -1,7 +1,7 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronDown } from "lucide-react";
 import { InvoiceList } from "@/components/portal/InvoiceList";
 import { ProjectOverview } from "@/components/portal/ProjectOverview";
 import { StepTimeline } from "@/components/portal/StepTimeline";
@@ -79,18 +79,24 @@ async function Content({
             <label htmlFor="status" className={label}>
               Status
             </label>
-            <select
-              id="status"
-              name="status"
-              defaultValue={project.status}
-              className={input}
-            >
-              {Object.entries(PROJECT_STATUS_LABELS).map(([value, text]) => (
-                <option key={value} value={value}>
-                  {text}
-                </option>
-              ))}
-            </select>
+            <div className="relative mt-1.5">
+              <select
+                id="status"
+                name="status"
+                defaultValue={project.status}
+                className="block w-full appearance-none rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 py-2.5 pr-9 pl-3 text-sm text-[#1F2937] focus:border-[#1B3B2B] focus:bg-white focus:ring-2 focus:ring-[#1B3B2B]/15 focus:outline-none"
+              >
+                {Object.entries(PROJECT_STATUS_LABELS).map(([value, text]) => (
+                  <option key={value} value={value}>
+                    {text}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#4A3525]"
+                aria-hidden="true"
+              />
+            </div>
           </div>
           <div>
             <label htmlFor="next_visit_date" className={label}>

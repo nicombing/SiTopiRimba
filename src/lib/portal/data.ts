@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type {
@@ -12,13 +13,13 @@ import type {
 
 export const PHOTO_BUCKET = "project-photos";
 
-export async function getUser() {
+export const getUser = cache(async () => {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
   return user;
-}
+});
 
 export async function requireUser() {
   const user = await getUser();
@@ -26,7 +27,7 @@ export async function requireUser() {
   return user;
 }
 
-export async function isStaff(email: string | undefined): Promise<boolean> {
+export const isStaff = cache(async (email: string | undefined): Promise<boolean> => {
   if (!email) return false;
   const supabase = await createClient();
   const { data } = await supabase
@@ -35,7 +36,7 @@ export async function isStaff(email: string | undefined): Promise<boolean> {
     .ilike("email", email)
     .maybeSingle();
   return Boolean(data);
-}
+});
 
 /** Re-verifies admin access close to the data. Use in every admin page and action. */
 export async function requireAdmin() {
