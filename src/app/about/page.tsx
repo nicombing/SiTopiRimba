@@ -1,12 +1,7 @@
 import React from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { AboutHero } from "@/components/about/AboutHero";
-import { StoryTimeline } from "@/components/about/StoryTimeline";
-import { VisionMission } from "@/components/about/VisionMission";
-import { DigitalSystemShowcase } from "@/components/about/DigitalSystemShowcase";
-import { CredentialsProof } from "@/components/about/CredentialsProof";
-import { AboutCta } from "@/components/about/AboutCta";
+import { AboutParallaxStory } from "@/components/about/AboutParallaxStory";
 
 export default function AboutPage() {
   return (
@@ -21,12 +16,7 @@ export default function AboutPage() {
       <Navbar />
 
       <main id="konten-utama" className="flex-1">
-        <AboutHero />
-        <StoryTimeline />
-        <VisionMission />
-        <DigitalSystemShowcase />
-        <CredentialsProof />
-        <AboutCta />
+        <AboutParallaxStory />
       </main>
 
       <Footer />
