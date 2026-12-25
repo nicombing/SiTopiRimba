@@ -15,7 +15,7 @@ export default function HomePage() {
     <div className="flex min-h-screen flex-col">
       <a
         href="#konten-utama"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#1C1510] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#FAF7F2]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#1B3B2B] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#F8F6F0]"
       >
         Langsung ke konten utama
       </a>

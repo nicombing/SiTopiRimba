@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1C1510",
+  themeColor: "#1B3B2B",
   width: "device-width",
   initialScale: 1,
 };
@@ -56,7 +56,7 @@ export default function RootLayout({
       lang="id"
       className={`${fraunces.variable} ${plusJakartaSans.variable}`}
     >
-      <body className="min-h-screen bg-[#FAF7F2] text-[#1F2937] antialiased selection:bg-[#1C1510] selection:text-[#FAF7F2]">
+      <body className="min-h-screen bg-[#F8F6F0] text-[#1F2937] antialiased selection:bg-[#1B3B2B] selection:text-[#F8F6F0]">
         {children}
       </body>
     </html>

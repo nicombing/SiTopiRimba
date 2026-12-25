@@ -39,15 +39,15 @@ export function WorkflowSection() {
   return (
     <section
       id="cara-kerja"
-      className="border-b border-[#1C1510]/10 bg-[#F1EAE0] py-16 sm:py-24"
+      className="border-b border-[#1B3B2B]/10 bg-[#EFECE3] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.18em] text-[#9E6B3B] uppercase">
+            <p className="text-xs font-semibold tracking-[0.18em] text-[#4A3525] uppercase">
               Proses Terukur &amp; Transparan
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#1C1510] sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#1B3B2B] sm:text-4xl">
               Alur Kerja SiTopiRimba
             </h2>
           </div>
@@ -61,7 +61,7 @@ export function WorkflowSection() {
         <ol className="relative mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {/* Desktop horizontal connector line */}
           <div
-            className="pointer-events-none absolute top-7 right-12 left-12 hidden h-px bg-[#1C1510]/20 lg:block"
+            className="pointer-events-none absolute top-7 right-12 left-12 hidden h-px bg-[#1B3B2B]/20 lg:block"
             aria-hidden="true"
           />
 
@@ -79,20 +79,20 @@ export function WorkflowSection() {
                 {/* Mobile vertical connector */}
                 {idx < WORKFLOW_STEPS.length - 1 && (
                   <div
-                    className="pointer-events-none absolute top-14 bottom-[-2rem] left-6 w-px bg-[#1C1510]/20 lg:hidden"
+                    className="pointer-events-none absolute top-14 bottom-[-2rem] left-6 w-px bg-[#1B3B2B]/20 lg:hidden"
                     aria-hidden="true"
                   />
                 )}
 
-                <div className="relative z-10 flex h-13 w-13 shrink-0 items-center justify-center rounded-full border-2 border-[#1C1510] bg-[#FAF7F2] text-[#1C1510] shadow-sm">
+                <div className="relative z-10 flex h-13 w-13 shrink-0 items-center justify-center rounded-full border-2 border-[#1B3B2B] bg-[#F8F6F0] text-[#1B3B2B] shadow-sm">
                   <Icon className="h-5 w-5" aria-hidden="true" />
-                  <span className="absolute -top-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#1C1510] text-[11px] font-bold text-[#FAF7F2]">
+                  <span className="absolute -top-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-[#1B3B2B] text-[11px] font-bold text-[#F8F6F0]">
                     {item.step}
                   </span>
                 </div>
 
-                <div className="flex-1 rounded-2xl border border-[#1C1510]/10 bg-[#FAF7F2] p-5 lg:p-6">
-                  <h3 className="font-serif text-lg leading-snug font-semibold text-[#1C1510]">
+                <div className="flex-1 rounded-2xl border border-[#1B3B2B]/10 bg-[#F8F6F0] p-5 lg:p-6">
+                  <h3 className="font-serif text-lg leading-snug font-semibold text-[#1B3B2B]">
                     {item.title}
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-[#4B5563]">

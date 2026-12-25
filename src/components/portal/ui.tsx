@@ -2,8 +2,8 @@ import React from "react";
 
 export function SetupNotice() {
   return (
-    <div className="rounded-2xl border border-[#9E6B3B]/20 bg-white p-6 text-sm leading-relaxed text-[#1F2937]">
-      <h1 className="font-serif text-xl font-semibold text-[#1C1510]">
+    <div className="rounded-2xl border border-[#4A3525]/20 bg-white p-6 text-sm leading-relaxed text-[#1F2937]">
+      <h1 className="font-serif text-xl font-semibold text-[#1B3B2B]">
         Supabase belum dikonfigurasi
       </h1>
       <p className="mt-2">
@@ -25,7 +25,7 @@ export function SectionTitle({
 }) {
   return (
     <div className="mb-4">
-      <h2 className="font-serif text-xl font-semibold text-[#1C1510] sm:text-2xl">
+      <h2 className="font-serif text-xl font-semibold text-[#1B3B2B] sm:text-2xl">
         {children}
       </h2>
       {hint && <p className="mt-1 text-sm text-[#4B5563]">{hint}</p>}
@@ -36,9 +36,9 @@ export function SectionTitle({
 export function PageSkeleton() {
   return (
     <div className="animate-pulse space-y-4" aria-hidden="true">
-      <div className="h-48 rounded-2xl bg-[#1C1510]/10" />
-      <div className="h-24 rounded-2xl bg-[#1C1510]/5" />
-      <div className="h-24 rounded-2xl bg-[#1C1510]/5" />
+      <div className="h-48 rounded-2xl bg-[#1B3B2B]/10" />
+      <div className="h-24 rounded-2xl bg-[#1B3B2B]/5" />
+      <div className="h-24 rounded-2xl bg-[#1B3B2B]/5" />
     </div>
   );
 }

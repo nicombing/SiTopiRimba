@@ -105,15 +105,15 @@ export function DigitalSystemShowcase() {
   return (
     <section
       id="manajemen-digital"
-      className="topo-pattern relative overflow-hidden border-b border-[#1C1510]/10 bg-[#FAF7F2] py-16 sm:py-24"
+      className="topo-pattern relative overflow-hidden border-b border-[#1B3B2B]/10 bg-[#F8F6F0] py-16 sm:py-24"
     >
       <SectionBeans variant="mixed" />
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold tracking-[0.18em] text-[#9E6B3B] uppercase">
+          <p className="text-xs font-semibold tracking-[0.18em] text-[#4A3525] uppercase">
             03 • Manajemen Digital &amp; Transparansi
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#1C1510] sm:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#1B3B2B] sm:text-4xl">
             Bukan Sekadar Janji di Atas Kertas—Sistem Digitalnya Sudah Berjalan
           </h2>
           <p className="mt-3.5 text-base leading-relaxed text-[#4B5563]">
@@ -131,17 +131,17 @@ export function DigitalSystemShowcase() {
             return (
               <div
                 key={layer.step}
-                className="relative flex flex-col rounded-2xl border border-[#1C1510]/12 bg-white p-6"
+                className="relative flex flex-col rounded-2xl border border-[#1B3B2B]/12 bg-white p-6"
               >
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#1C1510] text-[#FAF7F2]">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#1B3B2B] text-[#F8F6F0]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="text-xs font-bold tracking-wider text-[#9E6B3B] uppercase">
+                  <span className="text-xs font-bold tracking-wider text-[#4A3525] uppercase">
                     {layer.step}
                   </span>
                 </div>
-                <h3 className="mt-5 font-serif text-xl font-semibold text-[#1C1510]">
+                <h3 className="mt-5 font-serif text-xl font-semibold text-[#1B3B2B]">
                   {layer.title}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#4B5563]">
@@ -149,7 +149,7 @@ export function DigitalSystemShowcase() {
                 </p>
                 {idx < ARCHITECTURE_LAYERS.length - 1 && (
                   <ArrowRight
-                    className="pointer-events-none absolute top-1/2 -right-3.5 z-10 hidden h-5 w-5 -translate-y-1/2 rounded-full bg-[#FAF7F2] p-0.5 text-[#1C1510]/50 md:block"
+                    className="pointer-events-none absolute top-1/2 -right-3.5 z-10 hidden h-5 w-5 -translate-y-1/2 rounded-full bg-[#F8F6F0] p-0.5 text-[#1B3B2B]/50 md:block"
                     aria-hidden="true"
                   />
                 )}
@@ -159,16 +159,16 @@ export function DigitalSystemShowcase() {
         </div>
 
         {/* Interactive Portal Preview Card */}
-        <div className="mt-10 overflow-hidden rounded-2xl border border-[#1C1510]/20 bg-white shadow-md">
+        <div className="mt-10 overflow-hidden rounded-2xl border border-[#1B3B2B]/20 bg-white shadow-md">
           {/* Top toolbar */}
-          <div className="flex flex-col justify-between gap-4 border-b border-[#1C1510]/10 bg-[#120D0A] px-5 py-4 text-[#FAF7F2] sm:flex-row sm:items-center sm:px-7">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#1B3B2B]/10 bg-[#11261C] px-5 py-4 text-[#F8F6F0] sm:flex-row sm:items-center sm:px-7">
             <div className="flex items-center gap-2.5">
               <MonitorCheck className="h-5 w-5 text-[#25D366]" aria-hidden="true" />
               <div>
                 <p className="text-xs font-bold tracking-wider text-[#25D366] uppercase">
                   Simulasi Tampilan Portal Klien
                 </p>
-                <p className="text-xs text-[#F1EAE0]/75">
+                <p className="text-xs text-[#EFECE3]/75">
                   Pilih layanan di bawah untuk melihat 5 tahap pelaporan yang
                   diterima pemilik lahan &amp; mitra.
                 </p>
@@ -179,7 +179,7 @@ export function DigitalSystemShowcase() {
             <div
               role="tablist"
               aria-label="Pilih simulasi layanan"
-              className="inline-flex self-start rounded-full border border-[#FAF7F2]/20 bg-[#1C1510] p-1 sm:self-auto"
+              className="inline-flex self-start rounded-full border border-[#F8F6F0]/20 bg-[#1B3B2B] p-1 sm:self-auto"
             >
               {(["1A", "1B"] as ServiceTab[]).map((t) => (
                 <button
@@ -190,8 +190,8 @@ export function DigitalSystemShowcase() {
                   onClick={() => setTab(t)}
                   className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
                     tab === t
-                      ? "bg-[#25D366] text-[#120D0A]"
-                      : "text-[#F1EAE0] hover:text-[#FAF7F2]"
+                      ? "bg-[#25D366] text-[#11261C]"
+                      : "text-[#EFECE3] hover:text-[#F8F6F0]"
                   }`}
                 >
                   Layanan {t}
@@ -204,12 +204,12 @@ export function DigitalSystemShowcase() {
           <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-12">
             {/* Left: Progress + 5-step checklist */}
             <div className="lg:col-span-7">
-              <div className="rounded-xl bg-[#1C1510] p-5 text-[#FAF7F2]">
+              <div className="rounded-xl bg-[#1B3B2B] p-5 text-[#F8F6F0]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="rounded-full bg-[#25D366] px-2.5 py-0.5 text-[11px] font-bold text-[#120D0A]">
+                  <span className="rounded-full bg-[#25D366] px-2.5 py-0.5 text-[11px] font-bold text-[#11261C]">
                     Layanan {tab}
                   </span>
-                  <span className="text-xs text-[#DFBC94]">
+                  <span className="text-xs text-[#C8B69E]">
                     {current.location}
                   </span>
                 </div>
@@ -217,13 +217,13 @@ export function DigitalSystemShowcase() {
                   {current.name}
                 </h3>
                 <div className="mt-4">
-                  <div className="flex items-center justify-between text-xs text-[#F1EAE0]/85">
+                  <div className="flex items-center justify-between text-xs text-[#EFECE3]/85">
                     <span>{current.plot}</span>
-                    <span className="font-semibold text-[#FAF7F2]">
+                    <span className="font-semibold text-[#F8F6F0]">
                       {current.progressLabel}
                     </span>
                   </div>
-                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#FAF7F2]/15">
+                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#F8F6F0]/15">
                     <div
                       className="h-full rounded-full bg-[#25D366] transition-all duration-300"
                       style={{ width: `${current.progressPct}%` }}
@@ -241,19 +241,19 @@ export function DigitalSystemShowcase() {
                       key={s.pos}
                       className={`flex items-start gap-3 rounded-xl border px-4 py-3 ${
                         done
-                          ? "border-[#1C1510]/20 bg-[#F6F1E9]"
+                          ? "border-[#1B3B2B]/20 bg-[#F4FBF6]"
                           : active
-                            ? "border-[#9E6B3B]/30 bg-[#F1EAE0]/60"
-                            : "border-[#1C1510]/10 bg-[#FAF7F2]/50"
+                            ? "border-[#4A3525]/30 bg-[#EFECE3]/60"
+                            : "border-[#1B3B2B]/10 bg-[#F8F6F0]/50"
                       }`}
                     >
                       <span
                         className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
                           done
-                            ? "bg-[#1C1510] text-[#FAF7F2]"
+                            ? "bg-[#1B3B2B] text-[#F8F6F0]"
                             : active
-                              ? "border border-[#9E6B3B] text-[#9E6B3B]"
-                              : "text-[#1C1510]/35"
+                              ? "border border-[#4A3525] text-[#4A3525]"
+                              : "text-[#1B3B2B]/35"
                         }`}
                       >
                         {done ? (
@@ -266,7 +266,7 @@ export function DigitalSystemShowcase() {
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-sm font-semibold text-[#1C1510]">
+                          <span className="text-sm font-semibold text-[#1B3B2B]">
                             {s.pos}. {s.title}
                           </span>
                           <span
@@ -274,7 +274,7 @@ export function DigitalSystemShowcase() {
                               done
                                 ? "text-[#16A34A]"
                                 : active
-                                  ? "text-[#9E6B3B]"
+                                  ? "text-[#4A3525]"
                                   : "text-[#4B5563]"
                             }`}
                           >
@@ -295,7 +295,7 @@ export function DigitalSystemShowcase() {
 
             {/* Right: Sample Dated Photo Report + Transparent Invoice */}
             <div className="flex flex-col justify-between gap-4 lg:col-span-5">
-              <div className="overflow-hidden rounded-xl border border-[#9E6B3B]/15 bg-[#FAF7F2]">
+              <div className="overflow-hidden rounded-xl border border-[#4A3525]/15 bg-[#F8F6F0]">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
                     src={current.photo}
@@ -306,7 +306,7 @@ export function DigitalSystemShowcase() {
                   />
                 </div>
                 <div className="p-4">
-                  <p className="text-[11px] font-semibold tracking-wider text-[#9E6B3B] uppercase">
+                  <p className="text-[11px] font-semibold tracking-wider text-[#4A3525] uppercase">
                     Contoh Laporan Foto Lapangan
                   </p>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#1F2937]">
@@ -315,21 +315,21 @@ export function DigitalSystemShowcase() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#1C1510]/15 bg-[#F1EAE0]/70 p-4">
+              <div className="rounded-xl border border-[#1B3B2B]/15 bg-[#EFECE3]/70 p-4">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <p className="text-[11px] font-semibold tracking-wider text-[#9E6B3B] uppercase">
+                    <p className="text-[11px] font-semibold tracking-wider text-[#4A3525] uppercase">
                       Status Tagihan Transparan
                     </p>
-                    <p className="mt-1 font-mono text-sm font-semibold text-[#1C1510]">
+                    <p className="mt-1 font-mono text-sm font-semibold text-[#1B3B2B]">
                       {current.invoiceNumber}
                     </p>
                   </div>
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-semibold ${
                       current.invoiceStatus === "Lunas"
-                        ? "bg-[#1C1510] text-[#FAF7F2]"
-                        : "bg-[#9E6B3B]/15 text-[#9E6B3B]"
+                        ? "bg-[#1B3B2B] text-[#F8F6F0]"
+                        : "bg-[#4A3525]/15 text-[#4A3525]"
                     }`}
                   >
                     {current.invoiceStatus}
@@ -343,7 +343,7 @@ export function DigitalSystemShowcase() {
 
               <Link
                 href="/portal/login"
-                className="no-print inline-flex items-center justify-center gap-2 rounded-full bg-[#1C1510] px-5 py-3 text-sm font-bold text-[#FAF7F2] transition-colors hover:bg-[#120D0A]"
+                className="no-print inline-flex items-center justify-center gap-2 rounded-full bg-[#1B3B2B] px-5 py-3 text-sm font-bold text-[#F8F6F0] transition-colors hover:bg-[#11261C]"
               >
                 <span>Buka Sistem Portal Klien</span>
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />

@@ -37,20 +37,20 @@ export const PILLAR_META: Record<
 > = {
   "Transformasi Kebun": {
     targetPct: 35,
-    color: "#1C1510",
-    bg: "#1C1510",
+    color: "#1B3B2B",
+    bg: "#1B3B2B",
     summary: "Before/after babat, piringan, pruning, lubang 60×60 cm",
   },
   "Edukasi Teknis": {
     targetPct: 30,
-    color: "#9E6B3B",
-    bg: "#9E6B3B",
+    color: "#4A3525",
+    bg: "#4A3525",
     summary: "Alur 1A vs 1B, bibit unggul, kompos, hama & penyakit",
   },
   "Lapangan & Legalitas": {
     targetPct: 20,
-    color: "#3E6B4B",
-    bg: "#3E6B4B",
+    color: "#3F624D",
+    bg: "#3F624D",
     summary: "Kru Si Topi Rimba, sertifikasi Kemnaker/BPVP, KTH, Portal Klien",
   },
   "Ajakan Konsultasi": {

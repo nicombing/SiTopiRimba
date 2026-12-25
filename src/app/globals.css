@@ -1,13 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --bg-oat: #FAF7F2;
-  --bg-steamed: #F1EAE0;
-  --roast-dark: #1C1510;
-  --ristretto: #120D0A;
-  --crema-gold: #9E6B3B;
-  --latte-gold: #DFBC94;
-  --green-bean: #3E6B4B;
+  --bg-cream: #F8F6F0;
+  --bg-stone: #EFECE3;
+  --forest-deep: #1B3B2B;
+  --forest-ink: #11261C;
+  --earth-brown: #4A3525;
   --charcoal: #1F2937;
   --muted-slate: #4B5563;
   --whatsapp: #25D366;
@@ -15,14 +13,11 @@
 }
 
 @theme inline {
-  --color-cream: #FAF7F2;
-  --color-stone-warm: #F1EAE0;
-  --color-forest: #1C1510;
-  --color-forest-dark: #120D0A;
-  --color-earth: #9E6B3B;
-  --color-crema: #B07D4B;
-  --color-latte: #DFBC94;
-  --color-green-bean: #3E6B4B;
+  --color-cream: #F8F6F0;
+  --color-stone-warm: #EFECE3;
+  --color-forest: #1B3B2B;
+  --color-forest-dark: #11261C;
+  --color-earth: #4A3525;
   --color-charcoal: #1F2937;
   --color-whatsapp: #25D366;
   --color-whatsapp-hover: #1EBE5B;
@@ -36,23 +31,23 @@ html {
 }
 
 body {
-  background-color: var(--bg-oat);
+  background-color: var(--bg-cream);
   color: var(--charcoal);
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle specialty coffee crema & unroasted green bean atmospheric wash */
+/* Subtle organic topographic contour overlay */
 .topo-pattern {
   background-image: radial-gradient(
-      ellipse 75% 55% at 15% 25%,
-      rgba(176, 125, 75, 0.085) 0%,
+      ellipse 80% 60% at 20% 30%,
+      rgba(27, 59, 43, 0.045) 0%,
       transparent 70%
     ),
     radial-gradient(
-      ellipse 60% 50% at 88% 72%,
-      rgba(62, 107, 75, 0.065) 0%,
+      ellipse 60% 50% at 85% 75%,
+      rgba(74, 53, 37, 0.04) 0%,
       transparent 70%
     );
 }

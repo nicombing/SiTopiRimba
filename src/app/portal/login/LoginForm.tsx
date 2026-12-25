@@ -113,11 +113,11 @@ export function LoginForm({
   };
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-2xl border border-[#1C1510]/15 bg-white p-6 shadow-sm sm:p-8">
+    <div className="mx-auto w-full max-w-md rounded-2xl border border-[#1B3B2B]/15 bg-white p-6 shadow-sm sm:p-8">
       <div
         role="tablist"
         aria-label="Metode masuk"
-        className="mb-6 grid grid-cols-2 rounded-xl bg-[#FAF7F2] p-1"
+        className="mb-6 grid grid-cols-2 rounded-xl bg-[#F8F6F0] p-1"
       >
         <button
           type="button"
@@ -129,8 +129,8 @@ export function LoginForm({
           }}
           className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
             mode === "password"
-              ? "bg-[#1C1510] text-[#FAF7F2] shadow-xs"
-              : "text-[#4B5563] hover:text-[#1C1510]"
+              ? "bg-[#1B3B2B] text-[#F8F6F0] shadow-xs"
+              : "text-[#4B5563] hover:text-[#1B3B2B]"
           }`}
         >
           Username &amp; Sandi
@@ -145,8 +145,8 @@ export function LoginForm({
           }}
           className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
             mode === "magic_link"
-              ? "bg-[#1C1510] text-[#FAF7F2] shadow-xs"
-              : "text-[#4B5563] hover:text-[#1C1510]"
+              ? "bg-[#1B3B2B] text-[#F8F6F0] shadow-xs"
+              : "text-[#4B5563] hover:text-[#1B3B2B]"
           }`}
         >
           Link Email
@@ -155,7 +155,7 @@ export function LoginForm({
 
       {mode === "password" ? (
         <form onSubmit={signInWithPassword} noValidate>
-          <h1 className="font-serif text-2xl font-semibold text-[#1C1510]">
+          <h1 className="font-serif text-2xl font-semibold text-[#1B3B2B]">
             Masuk ke Portal SiTopiRimba
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
@@ -164,7 +164,7 @@ export function LoginForm({
 
           <label
             htmlFor="identifier"
-            className="mt-6 block text-sm font-semibold text-[#1C1510]"
+            className="mt-6 block text-sm font-semibold text-[#1B3B2B]"
           >
             Username atau Email
           </label>
@@ -177,12 +177,12 @@ export function LoginForm({
             value={identifier}
             onChange={(e) => setIdentifier(e.target.value)}
             placeholder="client1 atau pekerja1"
-            className="mt-2 block w-full rounded-xl border border-[#1C1510]/20 bg-[#FAF7F2]/60 px-4 py-3 text-base text-[#1F2937] focus:border-[#1C1510] focus:bg-white focus:ring-2 focus:ring-[#1C1510]/15 focus:outline-none"
+            className="mt-2 block w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-4 py-3 text-base text-[#1F2937] focus:border-[#1B3B2B] focus:bg-white focus:ring-2 focus:ring-[#1B3B2B]/15 focus:outline-none"
           />
 
           <label
             htmlFor="password"
-            className="mt-4 block text-sm font-semibold text-[#1C1510]"
+            className="mt-4 block text-sm font-semibold text-[#1B3B2B]"
           >
             Kata Sandi
           </label>
@@ -193,7 +193,7 @@ export function LoginForm({
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
-            className="mt-2 block w-full rounded-xl border border-[#1C1510]/20 bg-[#FAF7F2]/60 px-4 py-3 text-base text-[#1F2937] focus:border-[#1C1510] focus:bg-white focus:ring-2 focus:ring-[#1C1510]/15 focus:outline-none"
+            className="mt-2 block w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-4 py-3 text-base text-[#1F2937] focus:border-[#1B3B2B] focus:bg-white focus:ring-2 focus:ring-[#1B3B2B]/15 focus:outline-none"
           />
 
           {error && (
@@ -205,7 +205,7 @@ export function LoginForm({
           <button
             type="submit"
             disabled={pending}
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#1C1510] px-6 py-3.5 text-sm font-bold text-[#FAF7F2] transition-colors hover:bg-[#120D0A] disabled:opacity-60"
+            className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#1B3B2B] px-6 py-3.5 text-sm font-bold text-[#F8F6F0] transition-colors hover:bg-[#11261C] disabled:opacity-60"
           >
             <KeyRound className="h-4 w-4" aria-hidden="true" />
             {pending ? "Memeriksa…" : "Masuk"}
@@ -213,7 +213,7 @@ export function LoginForm({
         </form>
       ) : emailStep === "email" ? (
         <form onSubmit={sendMagicLink} noValidate>
-          <h1 className="font-serif text-2xl font-semibold text-[#1C1510]">
+          <h1 className="font-serif text-2xl font-semibold text-[#1B3B2B]">
             Masuk dengan Link Email
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
@@ -223,7 +223,7 @@ export function LoginForm({
 
           <label
             htmlFor="email"
-            className="mt-6 block text-sm font-semibold text-[#1C1510]"
+            className="mt-6 block text-sm font-semibold text-[#1B3B2B]"
           >
             Alamat Email
           </label>
@@ -235,7 +235,7 @@ export function LoginForm({
             value={emailInput}
             onChange={(e) => setEmailInput(e.target.value)}
             placeholder="nama@email.com"
-            className="mt-2 block w-full rounded-xl border border-[#1C1510]/20 bg-[#FAF7F2]/60 px-4 py-3 text-base text-[#1F2937] focus:border-[#1C1510] focus:bg-white focus:ring-2 focus:ring-[#1C1510]/15 focus:outline-none"
+            className="mt-2 block w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-4 py-3 text-base text-[#1F2937] focus:border-[#1B3B2B] focus:bg-white focus:ring-2 focus:ring-[#1B3B2B]/15 focus:outline-none"
           />
 
           {error && (
@@ -247,7 +247,7 @@ export function LoginForm({
           <button
             type="submit"
             disabled={pending}
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#1C1510] px-6 py-3.5 text-sm font-bold text-[#FAF7F2] transition-colors hover:bg-[#120D0A] disabled:opacity-60"
+            className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#1B3B2B] px-6 py-3.5 text-sm font-bold text-[#F8F6F0] transition-colors hover:bg-[#11261C] disabled:opacity-60"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
             {pending ? "Mengirim…" : "Kirim Link Masuk ke Email"}
@@ -262,12 +262,12 @@ export function LoginForm({
               setCode("");
               setError(null);
             }}
-            className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#9E6B3B] hover:underline"
+            className="mb-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#4A3525] hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Ganti email
           </button>
-          <h1 className="font-serif text-2xl font-semibold text-[#1C1510]">
+          <h1 className="font-serif text-2xl font-semibold text-[#1B3B2B]">
             Cek kotak masuk Anda
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
@@ -277,7 +277,7 @@ export function LoginForm({
 
           <label
             htmlFor="code"
-            className="mt-6 block text-xs font-semibold tracking-wide text-[#9E6B3B] uppercase"
+            className="mt-6 block text-xs font-semibold tracking-wide text-[#4A3525] uppercase"
           >
             Kode OTP (opsional jika sudah klik link)
           </label>
@@ -290,7 +290,7 @@ export function LoginForm({
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
             placeholder="123456"
-            className="mt-2 block w-full rounded-xl border border-[#1C1510]/20 bg-[#FAF7F2]/60 px-4 py-3 text-center font-mono text-2xl tracking-[0.4em] text-[#1F2937] focus:border-[#1C1510] focus:bg-white focus:ring-2 focus:ring-[#1C1510]/15 focus:outline-none"
+            className="mt-2 block w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-4 py-3 text-center font-mono text-2xl tracking-[0.4em] text-[#1F2937] focus:border-[#1B3B2B] focus:bg-white focus:ring-2 focus:ring-[#1B3B2B]/15 focus:outline-none"
           />
 
           {error && (
@@ -302,7 +302,7 @@ export function LoginForm({
           <button
             type="submit"
             disabled={pending || code.length < 6}
-            className="mt-6 w-full rounded-full bg-[#1C1510] px-6 py-3.5 text-sm font-bold text-[#FAF7F2] transition-colors hover:bg-[#120D0A] disabled:opacity-60"
+            className="mt-6 w-full rounded-full bg-[#1B3B2B] px-6 py-3.5 text-sm font-bold text-[#F8F6F0] transition-colors hover:bg-[#11261C] disabled:opacity-60"
           >
             {pending ? "Memeriksa…" : "Masuk dengan Kode"}
           </button>

@@ -84,10 +84,10 @@ export function UpdateComposer({
   return (
     <form
       onSubmit={submit}
-      className="space-y-4 rounded-2xl border border-[#1C1510]/15 bg-white p-5"
+      className="space-y-4 rounded-2xl border border-[#1B3B2B]/15 bg-white p-5"
     >
       <div>
-        <label htmlFor="update-body" className="text-sm font-semibold text-[#1C1510]">
+        <label htmlFor="update-body" className="text-sm font-semibold text-[#1B3B2B]">
           Catatan kunjungan
         </label>
         <textarea
@@ -96,13 +96,13 @@ export function UpdateComposer({
           value={body}
           onChange={(e) => setBody(e.target.value)}
           placeholder="Contoh: Pembersihan blok A selesai, 6 pekerja, piringan 120 pohon dibersihkan."
-          className="mt-2 block w-full rounded-xl border border-[#1C1510]/20 bg-[#FAF7F2]/60 px-4 py-3 text-sm focus:border-[#1C1510] focus:bg-white focus:ring-2 focus:ring-[#1C1510]/15 focus:outline-none"
+          className="mt-2 block w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-4 py-3 text-sm focus:border-[#1B3B2B] focus:bg-white focus:ring-2 focus:ring-[#1B3B2B]/15 focus:outline-none"
         />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="update-step" className="text-sm font-semibold text-[#1C1510]">
+          <label htmlFor="update-step" className="text-sm font-semibold text-[#1B3B2B]">
             Terkait tahap (opsional)
           </label>
           <div className="relative mt-2">
@@ -110,7 +110,7 @@ export function UpdateComposer({
               id="update-step"
               value={stepId}
               onChange={(e) => setStepId(e.target.value)}
-              className="block w-full appearance-none rounded-xl border border-[#1C1510]/20 bg-[#FAF7F2]/60 py-2.5 pr-9 pl-3 text-sm text-[#1F2937] focus:border-[#1C1510] focus:bg-white focus:ring-2 focus:ring-[#1C1510]/15 focus:outline-none"
+              className="block w-full appearance-none rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 py-2.5 pr-9 pl-3 text-sm text-[#1F2937] focus:border-[#1B3B2B] focus:bg-white focus:ring-2 focus:ring-[#1B3B2B]/15 focus:outline-none"
             >
               <option value="">— Umum —</option>
               {steps.map((s) => (
@@ -120,19 +120,19 @@ export function UpdateComposer({
               ))}
             </select>
             <ChevronDown
-              className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#9E6B3B]"
+              className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#4A3525]"
               aria-hidden="true"
             />
           </div>
         </div>
         <div>
-          <span className="text-sm font-semibold text-[#1C1510]">
+          <span className="text-sm font-semibold text-[#1B3B2B]">
             Foto (maks. {MAX_FILES})
           </span>
           <button
             type="button"
             onClick={() => fileInput.current?.click()}
-            className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#1C1510]/30 px-3 py-2.5 text-sm font-medium text-[#1C1510] hover:bg-[#1C1510]/5"
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#1B3B2B]/30 px-3 py-2.5 text-sm font-medium text-[#1B3B2B] hover:bg-[#1B3B2B]/5"
           >
             <Camera className="h-4 w-4" aria-hidden="true" />
             Pilih / ambil foto
@@ -156,14 +156,14 @@ export function UpdateComposer({
           {files.map((f, i) => (
             <li
               key={`${f.name}-${i}`}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#1C1510]/8 py-1 pr-1.5 pl-3 text-xs text-[#1C1510]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#1B3B2B]/8 py-1 pr-1.5 pl-3 text-xs text-[#1B3B2B]"
             >
               <span className="max-w-[10rem] truncate">{f.name}</span>
               <button
                 type="button"
                 aria-label={`Hapus ${f.name}`}
                 onClick={() => setFiles((cur) => cur.filter((_, j) => j !== i))}
-                className="rounded-full p-0.5 hover:bg-[#1C1510]/15"
+                className="rounded-full p-0.5 hover:bg-[#1B3B2B]/15"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -181,7 +181,7 @@ export function UpdateComposer({
       <button
         type="submit"
         disabled={pending}
-        className="rounded-full bg-[#1C1510] px-6 py-3 text-sm font-bold text-[#FAF7F2] hover:bg-[#120D0A] disabled:opacity-60"
+        className="rounded-full bg-[#1B3B2B] px-6 py-3 text-sm font-bold text-[#F8F6F0] hover:bg-[#11261C] disabled:opacity-60"
       >
         {pending ? "Mengirim…" : "Kirim Laporan"}
       </button>

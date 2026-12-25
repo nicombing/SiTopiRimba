@@ -73,15 +73,15 @@ export function ProofSection() {
   return (
     <section
       id="dokumentasi"
-      className="relative overflow-hidden border-b border-[#1C1510]/10 bg-[#F1EAE0] py-16 sm:py-24"
+      className="relative overflow-hidden border-b border-[#1B3B2B]/10 bg-[#EFECE3] py-16 sm:py-24"
     >
       <SectionBeans variant="roasted-left" />
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.18em] text-[#9E6B3B] uppercase">
+          <p className="text-xs font-semibold tracking-[0.18em] text-[#4A3525] uppercase">
             Dokumentasi Lapangan Jujur — Tanpa Klaim Berlebihan
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#1C1510] sm:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#1B3B2B] sm:text-4xl">
             Dokumentasi Perawatan &amp; Kredibilitas
           </h2>
           <p className="mt-3.5 text-base leading-relaxed text-[#4B5563]">
@@ -97,11 +97,11 @@ export function ProofSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5 }}
-          className="mt-10 overflow-hidden rounded-2xl border border-[#1C1510]/15 bg-[#FAF7F2] shadow-md"
+          className="mt-10 overflow-hidden rounded-2xl border border-[#1B3B2B]/15 bg-[#F8F6F0] shadow-md"
         >
-          <div className="flex flex-col justify-between gap-3 border-b border-[#1C1510]/10 px-5 py-4 sm:flex-row sm:items-center sm:px-7">
+          <div className="flex flex-col justify-between gap-3 border-b border-[#1B3B2B]/10 px-5 py-4 sm:flex-row sm:items-center sm:px-7">
             <div>
-              <h3 className="font-serif text-lg font-semibold text-[#1C1510] sm:text-xl">
+              <h3 className="font-serif text-lg font-semibold text-[#1B3B2B] sm:text-xl">
                 Transformasi Lahan Semak Menjadi Kebun Terawat
               </h3>
               <p className="mt-0.5 text-xs text-[#4B5563] sm:text-sm">
@@ -112,7 +112,7 @@ export function ProofSection() {
 
             {/* Accessible Quick View Buttons */}
             <div
-              className="inline-flex self-start rounded-full border border-[#1C1510]/15 bg-white p-1 text-xs font-medium"
+              className="inline-flex self-start rounded-full border border-[#1B3B2B]/15 bg-white p-1 text-xs font-medium"
               role="group"
               aria-label="Pilih tampilan perbandingan"
             >
@@ -121,8 +121,8 @@ export function ProofSection() {
                 onClick={() => setSliderPos(88)}
                 className={`rounded-full px-3 py-1.5 transition-colors ${
                   sliderPos >= 75
-                    ? "bg-[#9E6B3B] text-[#FAF7F2]"
-                    : "text-[#4B5563] hover:text-[#1C1510]"
+                    ? "bg-[#4A3525] text-[#F8F6F0]"
+                    : "text-[#4B5563] hover:text-[#1B3B2B]"
                 }`}
               >
                 Sebelum
@@ -132,8 +132,8 @@ export function ProofSection() {
                 onClick={() => setSliderPos(50)}
                 className={`rounded-full px-3 py-1.5 transition-colors ${
                   sliderPos > 25 && sliderPos < 75
-                    ? "bg-[#1C1510] text-[#FAF7F2]"
-                    : "text-[#4B5563] hover:text-[#1C1510]"
+                    ? "bg-[#1B3B2B] text-[#F8F6F0]"
+                    : "text-[#4B5563] hover:text-[#1B3B2B]"
                 }`}
               >
                 50 / 50
@@ -143,8 +143,8 @@ export function ProofSection() {
                 onClick={() => setSliderPos(12)}
                 className={`rounded-full px-3 py-1.5 transition-colors ${
                   sliderPos <= 25
-                    ? "bg-[#1C1510] text-[#FAF7F2]"
-                    : "text-[#4B5563] hover:text-[#1C1510]"
+                    ? "bg-[#1B3B2B] text-[#F8F6F0]"
+                    : "text-[#4B5563] hover:text-[#1B3B2B]"
                 }`}
               >
                 Sesudah
@@ -158,7 +158,7 @@ export function ProofSection() {
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
-            className="relative aspect-[4/3] w-full cursor-ew-resize touch-none select-none overflow-hidden bg-[#120D0A] sm:aspect-[16/9]"
+            className="relative aspect-[4/3] w-full cursor-ew-resize touch-none select-none overflow-hidden bg-[#11261C] sm:aspect-[16/9]"
           >
             {/* Base Layer: AFTER (Rehabilitated) */}
             <Image
@@ -184,19 +184,19 @@ export function ProofSection() {
             </div>
 
             {/* Corner Labels */}
-            <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-[#9E6B3B]/90 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#FAF7F2] backdrop-blur-sm">
+            <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-[#4A3525]/90 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#F8F6F0] backdrop-blur-sm">
               Sebelum — Lahan Semak
             </span>
-            <span className="pointer-events-none absolute top-4 right-4 rounded-full bg-[#1C1510]/90 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#FAF7F2] backdrop-blur-sm">
+            <span className="pointer-events-none absolute top-4 right-4 rounded-full bg-[#1B3B2B]/90 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#F8F6F0] backdrop-blur-sm">
               Sesudah — Kebun Terawat
             </span>
 
             {/* Vertical Divider & Drag Handle */}
             <div
-              className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#FAF7F2] shadow-[0_0_12px_rgba(0,0,0,0.45)]"
+              className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#F8F6F0] shadow-[0_0_12px_rgba(0,0,0,0.45)]"
               style={{ left: `${sliderPos}%` }}
             >
-              <div className="absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#FAF7F2] bg-[#1C1510] text-[#FAF7F2] shadow-lg">
+              <div className="absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#F8F6F0] bg-[#1B3B2B] text-[#F8F6F0] shadow-lg">
                 <MoveHorizontal className="h-5 w-5" aria-hidden="true" />
               </div>
             </div>
@@ -209,14 +209,14 @@ export function ProofSection() {
               value={Math.round(sliderPos)}
               onChange={(e) => setSliderPos(Number(e.target.value))}
               aria-label="Geser perbandingan sebelum dan sesudah rehabilitasi kebun"
-              className="sr-only focus:not-sr-only focus:absolute focus:bottom-4 focus:left-1/2 focus:-translate-x-1/2 focus:rounded-lg focus:bg-[#1C1510] focus:px-3 focus:py-2"
+              className="sr-only focus:not-sr-only focus:absolute focus:bottom-4 focus:left-1/2 focus:-translate-x-1/2 focus:rounded-lg focus:bg-[#1B3B2B] focus:px-3 focus:py-2"
             />
           </div>
 
           {/* Grounded Field Notes Strip */}
-          <div className="grid gap-4 bg-[#FAF7F2] px-5 py-4 text-xs text-[#4B5563] sm:grid-cols-2 sm:px-7 sm:text-sm">
+          <div className="grid gap-4 bg-[#F8F6F0] px-5 py-4 text-xs text-[#4B5563] sm:grid-cols-2 sm:px-7 sm:text-sm">
             <div className="flex items-start gap-2.5">
-              <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#9E6B3B]" />
+              <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#4A3525]" />
               <p>
                 <strong className="font-semibold text-[#1F2937]">
                   Kondisi Awal:
@@ -226,7 +226,7 @@ export function ProofSection() {
               </p>
             </div>
             <div className="flex items-start gap-2.5">
-              <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#1C1510]" />
+              <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#1B3B2B]" />
               <p>
                 <strong className="font-semibold text-[#1F2937]">
                   Setelah Perawatan 3 Bulan:
@@ -241,7 +241,7 @@ export function ProofSection() {
         {/* Credentials & Field Nursery Documentation */}
         <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-12">
           {/* Nursery Photo Card */}
-          <div className="relative overflow-hidden rounded-2xl border border-[#1C1510]/15 bg-[#1C1510] lg:col-span-5">
+          <div className="relative overflow-hidden rounded-2xl border border-[#1B3B2B]/15 bg-[#1B3B2B] lg:col-span-5">
             <div className="relative h-64 w-full lg:h-full lg:min-h-[360px]">
               <Image
                 src="/collection/pembibitan-polybag.jpeg"
@@ -251,11 +251,11 @@ export function ProofSection() {
                 className="object-cover"
               />
               <div
-                className="absolute inset-0 bg-gradient-to-t from-[#120D0A]/95 via-[#120D0A]/30 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#11261C]/95 via-[#11261C]/30 to-transparent"
                 aria-hidden="true"
               />
-              <div className="absolute right-0 bottom-0 left-0 p-6 text-[#FAF7F2]">
-                <span className="inline-block rounded-full border border-[#FAF7F2]/25 bg-[#120D0A]/70 px-3 py-1 text-[11px] font-semibold tracking-wider text-[#DFBC94] uppercase backdrop-blur-sm">
+              <div className="absolute right-0 bottom-0 left-0 p-6 text-[#F8F6F0]">
+                <span className="inline-block rounded-full border border-[#F8F6F0]/25 bg-[#11261C]/70 px-3 py-1 text-[11px] font-semibold tracking-wider text-[#C8B69E] uppercase backdrop-blur-sm">
                   Dokumentasi Pembibitan &amp; Lapangan
                 </span>
                 <p className="mt-3 font-serif text-lg leading-snug font-medium">
@@ -273,12 +273,12 @@ export function ProofSection() {
               return (
                 <article
                   key={cred.title}
-                  className="flex flex-col rounded-2xl border border-[#1C1510]/12 bg-[#FAF7F2] p-6"
+                  className="flex flex-col rounded-2xl border border-[#1B3B2B]/12 bg-[#F8F6F0] p-6"
                 >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1C1510] text-[#FAF7F2]">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1B3B2B] text-[#F8F6F0]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-4 font-serif text-lg font-semibold text-[#1C1510]">
+                  <h3 className="mt-4 font-serif text-lg font-semibold text-[#1B3B2B]">
                     {cred.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">

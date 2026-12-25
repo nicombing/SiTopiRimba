@@ -21,7 +21,7 @@ export function StepTimeline({
             {i < steps.length - 1 && (
               <span
                 className={`absolute top-9 bottom-0 left-[15px] w-px ${
-                  done ? "bg-[#1C1510]" : "bg-[#1C1510]/20"
+                  done ? "bg-[#1B3B2B]" : "bg-[#1B3B2B]/20"
                 }`}
                 aria-hidden="true"
               />
@@ -29,10 +29,10 @@ export function StepTimeline({
             <span
               className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 ${
                 done
-                  ? "border-[#1C1510] bg-[#1C1510] text-[#FAF7F2]"
+                  ? "border-[#1B3B2B] bg-[#1B3B2B] text-[#F8F6F0]"
                   : active
-                    ? "border-[#1C1510] bg-[#FAF7F2] text-[#1C1510]"
-                    : "border-[#1C1510]/25 bg-[#FAF7F2] text-[#1C1510]/40"
+                    ? "border-[#1B3B2B] bg-[#F8F6F0] text-[#1B3B2B]"
+                    : "border-[#1B3B2B]/25 bg-[#F8F6F0] text-[#1B3B2B]/40"
               }`}
             >
               {done ? (
@@ -45,15 +45,15 @@ export function StepTimeline({
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h3 className="font-serif text-lg font-semibold text-[#1C1510]">
+                <h3 className="font-serif text-lg font-semibold text-[#1B3B2B]">
                   {step.position}. {step.title}
                 </h3>
                 <span
                   className={`text-xs font-semibold ${
                     done
-                      ? "text-[#1C1510]"
+                      ? "text-[#1B3B2B]"
                       : active
-                        ? "text-[#9E6B3B]"
+                        ? "text-[#4A3525]"
                         : "text-[#4B5563]"
                   }`}
                 >

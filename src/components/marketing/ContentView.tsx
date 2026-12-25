@@ -94,21 +94,21 @@ export function ContentView({
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold tracking-[0.16em] text-[#9E6B3B] uppercase">
+          <p className="text-xs font-semibold tracking-[0.16em] text-[#4A3525] uppercase">
             Produksi Berbasis Dokumentasi Asli
           </p>
-          <h1 className="mt-1 font-serif text-2xl font-semibold text-[#1C1510] sm:text-3xl">
+          <h1 className="mt-1 font-serif text-2xl font-semibold text-[#1B3B2B] sm:text-3xl">
             Pipeline Konten
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full border border-[#1C1510]/15 bg-white p-1">
+          <div className="inline-flex rounded-full border border-[#1B3B2B]/15 bg-white p-1">
             <button
               type="button"
               onClick={() => setLayout("board")}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                 layout === "board"
-                  ? "bg-[#1C1510] text-[#FAF7F2]"
+                  ? "bg-[#1B3B2B] text-[#F8F6F0]"
                   : "text-[#4B5563]"
               }`}
             >
@@ -120,7 +120,7 @@ export function ContentView({
               onClick={() => setLayout("table")}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                 layout === "table"
-                  ? "bg-[#1C1510] text-[#FAF7F2]"
+                  ? "bg-[#1B3B2B] text-[#F8F6F0]"
                   : "text-[#4B5563]"
               }`}
             >
@@ -131,7 +131,7 @@ export function ContentView({
           <button
             type="button"
             onClick={() => setShowAdd((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#1C1510] px-5 py-2.5 text-sm font-semibold text-[#FAF7F2] hover:bg-[#120D0A]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#1B3B2B] px-5 py-2.5 text-sm font-semibold text-[#F8F6F0] hover:bg-[#11261C]"
           >
             {showAdd ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
             <span>{showAdd ? "Tutup" : "Konten Baru"}</span>
@@ -143,10 +143,10 @@ export function ContentView({
       {showAdd && (
         <form
           onSubmit={submit}
-          className="grid gap-4 rounded-2xl border border-[#1C1510]/20 bg-white p-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-4 rounded-2xl border border-[#1B3B2B]/20 bg-white p-5 sm:grid-cols-2 lg:grid-cols-4"
         >
           <div className="sm:col-span-2">
-            <label className="text-xs font-semibold text-[#1C1510]">
+            <label className="text-xs font-semibold text-[#1B3B2B]">
               Judul konten
             </label>
             <input
@@ -155,17 +155,17 @@ export function ContentView({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Mis. Reels: Pemangkasan tajuk tua di Lembang"
-              className="mt-1.5 w-full rounded-xl border border-[#1C1510]/20 bg-[#FAF7F2]/60 px-3 py-2 text-sm"
+              className="mt-1.5 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="text-xs font-semibold text-[#1C1510]">
+            <label className="text-xs font-semibold text-[#1B3B2B]">
               Pilar
             </label>
             <select
               value={pillar}
               onChange={(e) => setPillar(e.target.value as ContentPillar)}
-              className="mt-1.5 w-full rounded-xl border border-[#1C1510]/20 bg-[#FAF7F2]/60 px-3 py-2 text-sm"
+              className="mt-1.5 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm"
             >
               {ALL_PILLARS.map((p) => (
                 <option key={p} value={p}>
@@ -175,13 +175,13 @@ export function ContentView({
             </select>
           </div>
           <div>
-            <label className="text-xs font-semibold text-[#1C1510]">
+            <label className="text-xs font-semibold text-[#1B3B2B]">
               Hari Tayang
             </label>
             <select
               value={scheduledDay}
               onChange={(e) => setScheduledDay(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#1C1510]/20 bg-[#FAF7F2]/60 px-3 py-2 text-sm"
+              className="mt-1.5 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm"
             >
               {["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"].map(
                 (d) => (
@@ -193,7 +193,7 @@ export function ContentView({
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label className="text-xs font-semibold text-[#1C1510]">
+            <label className="text-xs font-semibold text-[#1B3B2B]">
               Hook / Sudut Cerita
             </label>
             <input
@@ -201,22 +201,22 @@ export function ContentView({
               value={hook}
               onChange={(e) => setHook(e.target.value)}
               placeholder="Kalimat pembuka 3 detik pertama"
-              className="mt-1.5 w-full rounded-xl border border-[#1C1510]/20 bg-[#FAF7F2]/60 px-3 py-2 text-sm"
+              className="mt-1.5 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="text-xs font-semibold text-[#1C1510]">
+            <label className="text-xs font-semibold text-[#1B3B2B]">
               Format
             </label>
             <input
               type="text"
               value={format}
               onChange={(e) => setFormat(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#1C1510]/20 bg-[#FAF7F2]/60 px-3 py-2 text-sm"
+              className="mt-1.5 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm"
             />
           </div>
           <div className="sm:col-span-2 lg:col-span-4">
-            <span className="text-xs font-semibold text-[#1C1510]">Kanal</span>
+            <span className="text-xs font-semibold text-[#1B3B2B]">Kanal</span>
             <div className="mt-1.5 flex flex-wrap gap-2">
               {ALL_PLATFORMS.map((pl) => (
                 <button
@@ -225,8 +225,8 @@ export function ContentView({
                   onClick={() => togglePlatform(pl)}
                   className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
                     platforms.includes(pl)
-                      ? "border-[#1C1510] bg-[#1C1510] text-[#FAF7F2]"
-                      : "border-[#1C1510]/20 text-[#4B5563]"
+                      ? "border-[#1B3B2B] bg-[#1B3B2B] text-[#F8F6F0]"
+                      : "border-[#1B3B2B]/20 text-[#4B5563]"
                   }`}
                 >
                   {pl}
@@ -237,7 +237,7 @@ export function ContentView({
           <div className="sm:col-span-2 lg:col-span-4 flex justify-end">
             <button
               type="submit"
-              className="rounded-full bg-[#25D366] px-6 py-2.5 text-sm font-bold text-[#120D0A] hover:bg-[#1EBE5B]"
+              className="rounded-full bg-[#25D366] px-6 py-2.5 text-sm font-bold text-[#11261C] hover:bg-[#1EBE5B]"
             >
               Simpan ke Ide
             </button>
@@ -252,8 +252,8 @@ export function ContentView({
           onClick={() => setPillarFilter("all")}
           className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
             pillarFilter === "all"
-              ? "bg-[#1C1510] text-[#FAF7F2]"
-              : "border border-[#1C1510]/15 bg-white text-[#4B5563]"
+              ? "bg-[#1B3B2B] text-[#F8F6F0]"
+              : "border border-[#1B3B2B]/15 bg-white text-[#4B5563]"
           }`}
         >
           Semua Pilar ({contents.length})
@@ -267,8 +267,8 @@ export function ContentView({
               onClick={() => setPillarFilter(p)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 pillarFilter === p
-                  ? "bg-[#1C1510] text-[#FAF7F2]"
-                  : "border border-[#1C1510]/15 bg-white text-[#4B5563]"
+                  ? "bg-[#1B3B2B] text-[#F8F6F0]"
+                  : "border border-[#1B3B2B]/15 bg-white text-[#4B5563]"
               }`}
             >
               {p} ({count})
@@ -286,20 +286,20 @@ export function ContentView({
               <section
                 key={stage}
                 aria-label={`Tahap ${stage}`}
-                className="flex flex-col rounded-2xl border border-[#1C1510]/12 bg-[#F1EAE0]/65 p-3.5"
+                className="flex flex-col rounded-2xl border border-[#1B3B2B]/12 bg-[#EFECE3]/65 p-3.5"
               >
                 <div className="mb-3 flex items-center justify-between px-1">
-                  <h2 className="text-xs font-bold tracking-wider text-[#1C1510] uppercase">
+                  <h2 className="text-xs font-bold tracking-wider text-[#1B3B2B] uppercase">
                     {stage}
                   </h2>
-                  <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-[#9E6B3B] tabular-nums">
+                  <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-[#4A3525] tabular-nums">
                     {items.length}
                   </span>
                 </div>
 
                 <div className="space-y-3">
                   {items.length === 0 ? (
-                    <p className="rounded-xl border border-dashed border-[#1C1510]/20 p-4 text-center text-xs text-[#4B5563]">
+                    <p className="rounded-xl border border-dashed border-[#1B3B2B]/20 p-4 text-center text-xs text-[#4B5563]">
                       Kosong
                     </p>
                   ) : (
@@ -308,7 +308,7 @@ export function ContentView({
                       return (
                         <article
                           key={item.id}
-                          className="rounded-xl border border-[#9E6B3B]/12 bg-white p-4 shadow-xs"
+                          className="rounded-xl border border-[#4A3525]/12 bg-white p-4 shadow-xs"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <span
@@ -340,14 +340,14 @@ export function ContentView({
                             {item.platforms.map((pl) => (
                               <span
                                 key={pl}
-                                className="rounded bg-[#FAF7F2] px-1.5 py-0.5 text-[10px] font-medium text-[#9E6B3B]"
+                                className="rounded bg-[#F8F6F0] px-1.5 py-0.5 text-[10px] font-medium text-[#4A3525]"
                               >
                                 {pl}
                               </span>
                             ))}
                           </div>
 
-                          <div className="mt-3 flex items-center justify-between border-t border-[#9E6B3B]/10 pt-2.5 text-[11px]">
+                          <div className="mt-3 flex items-center justify-between border-t border-[#4A3525]/10 pt-2.5 text-[11px]">
                             <span className="font-medium text-[#4B5563]">
                               {item.scheduledDay}
                             </span>
@@ -355,7 +355,7 @@ export function ContentView({
                               <button
                                 type="button"
                                 onClick={() => onStageChange(item.id, next)}
-                                className="inline-flex items-center gap-1 font-semibold text-[#1C1510] hover:underline"
+                                className="inline-flex items-center gap-1 font-semibold text-[#1B3B2B] hover:underline"
                               >
                                 <span>{next}</span>
                                 <ArrowRight className="h-3 w-3" />
@@ -376,9 +376,9 @@ export function ContentView({
           })}
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-[#1C1510]/15 bg-white">
+        <div className="overflow-x-auto rounded-2xl border border-[#1B3B2B]/15 bg-white">
           <table className="w-full min-w-[700px] text-left text-sm">
-            <thead className="border-b border-[#1C1510]/10 bg-[#F1EAE0]/70 text-xs font-semibold text-[#1C1510] uppercase">
+            <thead className="border-b border-[#1B3B2B]/10 bg-[#EFECE3]/70 text-xs font-semibold text-[#1B3B2B] uppercase">
               <tr>
                 <th className="px-4 py-3">Konten</th>
                 <th className="px-4 py-3">Pilar</th>
@@ -388,9 +388,9 @@ export function ContentView({
                 <th className="px-4 py-3 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#9E6B3B]/10">
+            <tbody className="divide-y divide-[#4A3525]/10">
               {filtered.map((item) => (
-                <tr key={item.id} className="hover:bg-[#FAF7F2]/60">
+                <tr key={item.id} className="hover:bg-[#F8F6F0]/60">
                   <td className="px-4 py-3">
                     <p className="font-semibold text-[#1F2937]">{item.title}</p>
                     <p className="mt-0.5 text-xs text-[#4B5563]">
@@ -408,7 +408,7 @@ export function ContentView({
                   <td className="px-4 py-3 text-xs text-[#4B5563]">
                     {item.scheduledDay}
                   </td>
-                  <td className="px-4 py-3 text-xs text-[#9E6B3B]">
+                  <td className="px-4 py-3 text-xs text-[#4A3525]">
                     {item.platforms.join(", ")}
                   </td>
                   <td className="px-4 py-3">
@@ -418,7 +418,7 @@ export function ContentView({
                       onChange={(e) =>
                         onStageChange(item.id, e.target.value as ContentStage)
                       }
-                      className="min-w-[104px] whitespace-nowrap rounded-lg border border-[#1C1510]/20 bg-[#FAF7F2] px-2.5 py-1.5 text-xs font-semibold text-[#1C1510]"
+                      className="min-w-[104px] whitespace-nowrap rounded-lg border border-[#1B3B2B]/20 bg-[#F8F6F0] px-2.5 py-1.5 text-xs font-semibold text-[#1B3B2B]"
                     >
                       {STAGES.map((st) => (
                         <option key={st} value={st}>
