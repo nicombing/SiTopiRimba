@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --bg-cream: #F8F6F0;
-  --bg-stone: #EFECE3;
-  --forest-deep: #1B3B2B;
-  --forest-ink: #11261C;
-  --earth-brown: #4A3525;
+  --bg-cream: #F4F2EA;
+  --bg-stone: #EAE4D7;
+  --forest-deep: #5C3D1E;
+  --forest-ink: #2F1E0E;
+  --earth-brown: #73502E;
   --charcoal: #1F2937;
   --muted-slate: #4B5563;
   --whatsapp: #25D366;
@@ -13,11 +13,11 @@
 }
 
 @theme inline {
-  --color-cream: #F8F6F0;
-  --color-stone-warm: #EFECE3;
-  --color-forest: #1B3B2B;
-  --color-forest-dark: #11261C;
-  --color-earth: #4A3525;
+  --color-cream: #F4F2EA;
+  --color-stone-warm: #EAE4D7;
+  --color-forest: #5C3D1E;
+  --color-forest-dark: #2F1E0E;
+  --color-earth: #73502E;
   --color-charcoal: #1F2937;
   --color-whatsapp: #25D366;
   --color-whatsapp-hover: #1EBE5B;
@@ -42,12 +42,12 @@ body {
 .topo-pattern {
   background-image: radial-gradient(
       ellipse 80% 60% at 20% 30%,
-      rgba(27, 59, 43, 0.045) 0%,
+      rgba(92,61,30, 0.045) 0%,
       transparent 70%
     ),
     radial-gradient(
       ellipse 60% 50% at 85% 75%,
-      rgba(74, 53, 37, 0.04) 0%,
+      rgba(115,80,46, 0.04) 0%,
       transparent 70%
     );
 }

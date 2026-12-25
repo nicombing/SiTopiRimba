@@ -11,7 +11,7 @@ export function UpdateFeed({
 }) {
   if (updates.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-[#1B3B2B]/25 p-6 text-sm text-[#4B5563]">
+      <p className="rounded-2xl border border-dashed border-[#5C3D1E]/25 p-6 text-sm text-[#4B5563]">
         Belum ada laporan lapangan. Laporan beserta foto akan muncul di sini
         setelah tim kami berkunjung.
       </p>
@@ -25,12 +25,12 @@ export function UpdateFeed({
       {updates.map((u) => (
         <li
           key={u.id}
-          className="rounded-2xl border border-[#4A3525]/12 bg-white p-5 shadow-[0_2px_12px_rgba(27,59,43,0.04)]"
+          className="rounded-2xl border border-[#73502E]/12 bg-white p-5 shadow-[0_2px_12px_rgba(92,61,30,0.04)]"
         >
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#4B5563]">
             <time dateTime={u.created_at}>{formatDateTime(u.created_at)}</time>
             {u.step_id && stepTitle.get(u.step_id) && (
-              <span className="rounded-full bg-[#1B3B2B]/8 px-2.5 py-0.5 font-semibold text-[#1B3B2B]">
+              <span className="rounded-full bg-[#5C3D1E]/8 px-2.5 py-0.5 font-semibold text-[#5C3D1E]">
                 {stepTitle.get(u.step_id)}
               </span>
             )}
@@ -46,7 +46,7 @@ export function UpdateFeed({
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block overflow-hidden rounded-xl bg-[#EFECE3]"
+                  className="block overflow-hidden rounded-xl bg-[#EAE4D7]"
                 >
                   {/* Signed Supabase URLs: plain img avoids remote image config. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}

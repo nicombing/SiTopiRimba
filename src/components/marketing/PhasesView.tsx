@@ -19,8 +19,8 @@ interface PhasesViewProps {
 
 const PRIORITY_STYLE: Record<PriorityLevel, string> = {
   Tinggi: "bg-[#9A3412]/10 text-[#9A3412]",
-  Sedang: "bg-[#4A3525]/10 text-[#4A3525]",
-  Rendah: "bg-[#1B3B2B]/10 text-[#1B3B2B]",
+  Sedang: "bg-[#73502E]/10 text-[#73502E]",
+  Rendah: "bg-[#5C3D1E]/10 text-[#5C3D1E]",
 };
 
 export function PhasesView({
@@ -71,17 +71,17 @@ export function PhasesView({
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold tracking-[0.16em] text-[#4A3525] uppercase">
+          <p className="text-xs font-semibold tracking-[0.16em] text-[#73502E] uppercase">
             Roadmap Eksekusi Rp 0
           </p>
-          <h1 className="mt-1 font-serif text-2xl font-semibold text-[#1B3B2B] sm:text-3xl">
+          <h1 className="mt-1 font-serif text-2xl font-semibold text-[#5C3D1E] sm:text-3xl">
             Program 90 Hari (3 Fase)
           </h1>
         </div>
         <button
           type="button"
           onClick={() => setShowAdd((v) => !v)}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1B3B2B] px-5 py-2.5 text-sm font-semibold text-[#F8F6F0] transition-colors hover:bg-[#11261C]"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#5C3D1E] px-5 py-2.5 text-sm font-semibold text-[#F4F2EA] transition-colors hover:bg-[#2F1E0E]"
         >
           {showAdd ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
           <span>{showAdd ? "Tutup Form" : "Tambah Tugas"}</span>
@@ -92,10 +92,10 @@ export function PhasesView({
       {showAdd && (
         <form
           onSubmit={submitTask}
-          className="grid gap-4 rounded-2xl border border-[#1B3B2B]/20 bg-white p-5 shadow-xs sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-4 rounded-2xl border border-[#5C3D1E]/20 bg-white p-5 shadow-xs sm:grid-cols-2 lg:grid-cols-4"
         >
           <div className="sm:col-span-2">
-            <label className="text-xs font-semibold text-[#1B3B2B]">
+            <label className="text-xs font-semibold text-[#5C3D1E]">
               Judul tugas
             </label>
             <input
@@ -104,15 +104,15 @@ export function PhasesView({
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="Contoh: Publikasi studi kasus kebun Cipanas"
-              className="mt-1.5 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm focus:border-[#1B3B2B] focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 px-3 py-2 text-sm focus:border-[#5C3D1E] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label className="text-xs font-semibold text-[#1B3B2B]">Fase</label>
+            <label className="text-xs font-semibold text-[#5C3D1E]">Fase</label>
             <select
               value={newPhase}
               onChange={(e) => setNewPhase(e.target.value as PhaseId)}
-              className="mt-1.5 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm"
+              className="mt-1.5 w-full rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 px-3 py-2 text-sm"
             >
               {PHASES.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -122,18 +122,18 @@ export function PhasesView({
             </select>
           </div>
           <div>
-            <label className="text-xs font-semibold text-[#1B3B2B]">
+            <label className="text-xs font-semibold text-[#5C3D1E]">
               Minggu
             </label>
             <input
               type="text"
               value={newWeek}
               onChange={(e) => setNewWeek(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm"
+              className="mt-1.5 w-full rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 px-3 py-2 text-sm"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="text-xs font-semibold text-[#1B3B2B]">
+            <label className="text-xs font-semibold text-[#5C3D1E]">
               Catatan / Deliverable
             </label>
             <input
@@ -141,15 +141,15 @@ export function PhasesView({
               value={newDesc}
               onChange={(e) => setNewDesc(e.target.value)}
               placeholder="Hasil akhir yang diharapkan"
-              className="mt-1.5 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm"
+              className="mt-1.5 w-full rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="text-xs font-semibold text-[#1B3B2B]">PIC</label>
+            <label className="text-xs font-semibold text-[#5C3D1E]">PIC</label>
             <select
               value={newOwner}
               onChange={(e) => setNewOwner(e.target.value as OwnerRole)}
-              className="mt-1.5 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm"
+              className="mt-1.5 w-full rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 px-3 py-2 text-sm"
             >
               <option value="Marketing/AI">Marketing/AI</option>
               <option value="Tim Lapangan">Tim Lapangan</option>
@@ -158,18 +158,18 @@ export function PhasesView({
           </div>
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="text-xs font-semibold text-[#1B3B2B]">
+              <label className="text-xs font-semibold text-[#5C3D1E]">
                 Kanal
               </label>
               <input
                 type="text"
                 value={newChannel}
                 onChange={(e) => setNewChannel(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm"
+                className="mt-1.5 w-full rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-[#1B3B2B]">
+              <label className="text-xs font-semibold text-[#5C3D1E]">
                 Prioritas
               </label>
               <select
@@ -177,7 +177,7 @@ export function PhasesView({
                 onChange={(e) =>
                   setNewPriority(e.target.value as PriorityLevel)
                 }
-                className="mt-1.5 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm"
+                className="mt-1.5 w-full rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 px-3 py-2 text-sm"
               >
                 <option value="Tinggi">Tinggi</option>
                 <option value="Sedang">Sedang</option>
@@ -188,7 +188,7 @@ export function PhasesView({
           <div className="sm:col-span-2 lg:col-span-4 flex justify-end">
             <button
               type="submit"
-              className="rounded-full bg-[#25D366] px-6 py-2.5 text-sm font-bold text-[#0B2418] hover:bg-[#1EBE5B]"
+              className="rounded-full bg-[#25D366] px-6 py-2.5 text-sm font-bold text-[#1F140A] hover:bg-[#1EBE5B]"
             >
               Simpan Tugas
             </button>
@@ -197,7 +197,7 @@ export function PhasesView({
       )}
 
       {/* Filter Bar */}
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#1B3B2B]/12 bg-white p-3">
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#5C3D1E]/12 bg-white p-3">
         {(
           [
             { id: "all", label: "Semua Fase" },
@@ -210,15 +210,15 @@ export function PhasesView({
             onClick={() => setSelectedPhase(tab.id)}
             className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               selectedPhase === tab.id
-                ? "bg-[#1B3B2B] text-[#F8F6F0]"
-                : "text-[#4B5563] hover:bg-[#EFECE3]"
+                ? "bg-[#5C3D1E] text-[#F4F2EA]"
+                : "text-[#4B5563] hover:bg-[#EAE4D7]"
             }`}
           >
             {tab.label}
           </button>
         ))}
 
-        <div className="mx-1 hidden h-5 w-px bg-[#1B3B2B]/15 sm:block" />
+        <div className="mx-1 hidden h-5 w-px bg-[#5C3D1E]/15 sm:block" />
 
         <div className="flex flex-wrap items-center gap-2">
           <select
@@ -227,7 +227,7 @@ export function PhasesView({
             onChange={(e) =>
               setStatusFilter(e.target.value as "all" | "todo" | "done")
             }
-            className="rounded-lg border border-[#1B3B2B]/15 bg-[#F8F6F0] px-2.5 py-1.5 text-xs font-medium text-[#1F2937]"
+            className="rounded-lg border border-[#5C3D1E]/15 bg-[#F4F2EA] px-2.5 py-1.5 text-xs font-medium text-[#1F2937]"
           >
             <option value="all">Semua Status</option>
             <option value="todo">Belum Selesai</option>
@@ -240,7 +240,7 @@ export function PhasesView({
             onChange={(e) =>
               setOwnerFilter(e.target.value as "all" | OwnerRole)
             }
-            className="rounded-lg border border-[#1B3B2B]/15 bg-[#F8F6F0] px-2.5 py-1.5 text-xs font-medium text-[#1F2937]"
+            className="rounded-lg border border-[#5C3D1E]/15 bg-[#F4F2EA] px-2.5 py-1.5 text-xs font-medium text-[#1F2937]"
           >
             <option value="all">Semua PIC</option>
             <option value="Marketing/AI">Marketing/AI</option>
@@ -270,15 +270,15 @@ export function PhasesView({
           return (
             <section
               key={phase.id}
-              className="overflow-hidden rounded-2xl border border-[#1B3B2B]/15 bg-white shadow-xs"
+              className="overflow-hidden rounded-2xl border border-[#5C3D1E]/15 bg-white shadow-xs"
             >
-              <div className="border-b border-[#1B3B2B]/10 bg-[#EFECE3]/70 p-5 sm:px-6">
+              <div className="border-b border-[#5C3D1E]/10 bg-[#EAE4D7]/70 p-5 sm:px-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs font-bold tracking-wider text-[#4A3525]">
+                    <p className="text-xs font-bold tracking-wider text-[#73502E]">
                       {phase.code} • {phase.timeframe}
                     </p>
-                    <h2 className="mt-1 font-serif text-xl font-semibold text-[#1B3B2B]">
+                    <h2 className="mt-1 font-serif text-xl font-semibold text-[#5C3D1E]">
                       {phase.title}
                     </h2>
                     <p className="mt-1 max-w-2xl text-xs text-[#4B5563] sm:text-sm">
@@ -286,7 +286,7 @@ export function PhasesView({
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="font-serif text-2xl font-semibold text-[#1B3B2B] tabular-nums">
+                    <span className="font-serif text-2xl font-semibold text-[#5C3D1E] tabular-nums">
                       {pct}%
                     </span>
                     <p className="text-xs text-[#4B5563]">
@@ -296,7 +296,7 @@ export function PhasesView({
                 </div>
                 <div className="mt-3 h-2 overflow-hidden rounded-full bg-white">
                   <div
-                    className="h-full rounded-full bg-[#1B3B2B] transition-all duration-300"
+                    className="h-full rounded-full bg-[#5C3D1E] transition-all duration-300"
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -307,19 +307,19 @@ export function PhasesView({
                   Tidak ada tugas yang sesuai filter di fase ini.
                 </p>
               ) : (
-                <ul className="divide-y divide-[#4A3525]/10">
+                <ul className="divide-y divide-[#73502E]/10">
                   {filtered.map((task) => (
                     <li
                       key={task.id}
                       className={`group flex items-start gap-3.5 p-4 transition-colors sm:px-6 ${
-                        task.done ? "bg-[#F8F6F0]/60" : "hover:bg-[#F8F6F0]/40"
+                        task.done ? "bg-[#F4F2EA]/60" : "hover:bg-[#F4F2EA]/40"
                       }`}
                     >
                       <button
                         type="button"
                         onClick={() => onToggleTask(task.id)}
                         aria-label={`Tandai ${task.done ? "belum selesai" : "selesai"}: ${task.title}`}
-                        className="-m-1.5 shrink-0 p-2 text-[#1B3B2B]/50 transition-colors hover:text-[#1B3B2B]"
+                        className="-m-1.5 shrink-0 p-2 text-[#5C3D1E]/50 transition-colors hover:text-[#5C3D1E]"
                       >
                         {task.done ? (
                           <CheckCircle2 className="h-5 w-5 text-[#16A34A]" />
@@ -330,7 +330,7 @@ export function PhasesView({
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-semibold text-[#4A3525]">
+                          <span className="text-xs font-semibold text-[#73502E]">
                             {task.weekLabel}
                           </span>
                           <span
@@ -338,7 +338,7 @@ export function PhasesView({
                           >
                             {task.priority}
                           </span>
-                          <span className="rounded-full bg-[#EFECE3] px-2 py-0.5 text-[11px] font-medium text-[#1B3B2B]">
+                          <span className="rounded-full bg-[#EAE4D7] px-2 py-0.5 text-[11px] font-medium text-[#5C3D1E]">
                             {task.channel}
                           </span>
                           <span className="text-[11px] text-[#4B5563]">

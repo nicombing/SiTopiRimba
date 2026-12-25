@@ -15,7 +15,7 @@ const COVERAGE_AREAS = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#11261C] text-[#EFECE3]">
+    <footer className="bg-[#2F1E0E] text-[#EAE4D7]">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand Column */}
@@ -23,7 +23,7 @@ export function Footer() {
             <div className="flex items-center gap-3">
               <BrandMark className="h-10 w-10 shrink-0" />
               <div>
-                <p className="font-serif text-lg font-semibold text-[#F8F6F0]">
+                <p className="font-serif text-lg font-semibold text-[#F4F2EA]">
                   SiTopiRimba
                 </p>
                 <p className="text-xs tracking-wider text-[#C8B69E] uppercase">
@@ -31,7 +31,7 @@ export function Footer() {
                 </p>
               </div>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#EFECE3]/80">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#EAE4D7]/80">
               Layanan survei, rehabilitasi, dan pendampingan pengelolaan kebun
               kopi pegunungan berkelanjutan berbasis di Jawa Barat.
             </p>
@@ -47,13 +47,13 @@ export function Footer() {
               {COVERAGE_AREAS.map((area) => (
                 <li
                   key={area}
-                  className="rounded-full border border-[#F8F6F0]/15 bg-[#1B3B2B]/70 px-3 py-1 text-xs font-medium text-[#EFECE3]"
+                  className="rounded-full border border-[#F4F2EA]/15 bg-[#5C3D1E]/70 px-3 py-1 text-xs font-medium text-[#EAE4D7]"
                 >
                   {area}
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-[#EFECE3]/65">
+            <p className="mt-3 text-xs text-[#EAE4D7]/65">
               Di luar area survei? Tersedia Kelas &amp; Modul SOP Jarak Jauh.
             </p>
           </div>
@@ -63,14 +63,14 @@ export function Footer() {
             <h3 className="text-xs font-semibold tracking-widest text-[#C8B69E] uppercase">
               Mulai Konsultasi
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#EFECE3]/80">
+            <p className="mt-3 text-sm leading-relaxed text-[#EAE4D7]/80">
               Ngobrol 15 menit gratis untuk diagnosa awal kondisi kebun Anda.
             </p>
             <a
               href={DEFAULT_ASSESSMENT_WA_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-[#0B2418] transition-colors hover:bg-[#1EBE5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8F6F0]"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-[#1F140A] transition-colors hover:bg-[#1EBE5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4F2EA]"
             >
               <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Hubungi via WhatsApp</span>
@@ -78,28 +78,28 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#F8F6F0]/12 pt-6 pb-16 text-xs text-[#EFECE3]/60 sm:flex-row md:pb-0">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#F4F2EA]/12 pt-6 pb-16 text-xs text-[#EAE4D7]/60 sm:flex-row md:pb-0">
           <p>
             © 2026 SiTopiRimba — Dari Hutan ke Cangkir. Seluruh hak cipta
             dilindungi.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <Link href="/about" className="hover:text-[#F8F6F0]">
+            <Link href="/about" className="hover:text-[#F4F2EA]">
               Tentang Kami
             </Link>
-            <Link href="/#masalah-kebun" className="hover:text-[#F8F6F0]">
+            <Link href="/#masalah-kebun" className="hover:text-[#F4F2EA]">
               Masalah Kebun
             </Link>
-            <Link href="/#cara-kerja" className="hover:text-[#F8F6F0]">
+            <Link href="/#cara-kerja" className="hover:text-[#F4F2EA]">
               Cara Kerja
             </Link>
-            <Link href="/#layanan" className="hover:text-[#F8F6F0]">
+            <Link href="/#layanan" className="hover:text-[#F4F2EA]">
               Layanan
             </Link>
-            <Link href="/#dokumentasi" className="hover:text-[#F8F6F0]">
+            <Link href="/#dokumentasi" className="hover:text-[#F4F2EA]">
               Dokumentasi
             </Link>
-            <Link href="/portal" className="hover:text-[#F8F6F0]">
+            <Link href="/portal" className="hover:text-[#F4F2EA]">
               Portal Klien
             </Link>
           </div>

@@ -13,19 +13,19 @@ export function AppShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8F6F0]">
-      <header className="border-b border-[#1B3B2B]/10 bg-[#F8F6F0]">
+    <div className="flex min-h-screen flex-col bg-[#F4F2EA]">
+      <header className="border-b border-[#5C3D1E]/10 bg-[#F4F2EA]">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link
             href={area === "admin" ? "/admin" : "/portal"}
-            className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B3B2B]"
+            className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5C3D1E]"
           >
             <BrandMark className="h-9 w-9 shrink-0" />
             <span className="flex flex-col leading-tight">
-              <span className="font-serif text-lg font-semibold text-[#1B3B2B]">
+              <span className="font-serif text-lg font-semibold text-[#5C3D1E]">
                 SiTopiRimba
               </span>
-              <span className="text-[11px] font-medium tracking-wider text-[#4A3525] uppercase">
+              <span className="text-[11px] font-medium tracking-wider text-[#73502E] uppercase">
                 {area === "admin" ? "Panel Admin" : "Portal Klien"}
               </span>
             </span>
@@ -52,7 +52,7 @@ async function HeaderUser({ area }: { area: "portal" | "admin" }) {
       {staff && (
         <Link
           href={area === "admin" ? "/portal" : "/admin"}
-          className="rounded-full border border-[#1B3B2B]/20 px-3 py-1.5 text-xs font-semibold text-[#1B3B2B] hover:bg-[#1B3B2B]/5"
+          className="rounded-full border border-[#5C3D1E]/20 px-3 py-1.5 text-xs font-semibold text-[#5C3D1E] hover:bg-[#5C3D1E]/5"
         >
           {area === "admin" ? "Lihat sebagai klien" : "Panel admin"}
         </Link>
@@ -63,7 +63,7 @@ async function HeaderUser({ area }: { area: "portal" | "admin" }) {
       <form action={signOut}>
         <button
           type="submit"
-          className="rounded-full px-3 py-1.5 text-xs font-semibold text-[#4A3525] hover:bg-[#4A3525]/10"
+          className="rounded-full px-3 py-1.5 text-xs font-semibold text-[#73502E] hover:bg-[#73502E]/10"
         >
           Keluar
         </button>

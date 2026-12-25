@@ -42,7 +42,7 @@ export function AboutHero() {
   return (
     <section
       aria-label="Profil Resmi SiTopiRimba"
-      className="relative overflow-hidden border-b border-[#1B3B2B]/15 bg-[#1B3B2B] text-[#F8F6F0]"
+      className="relative overflow-hidden border-b border-[#5C3D1E]/15 bg-[#5C3D1E] text-[#F4F2EA]"
     >
       {/* Subtle atmospheric backdrop */}
       <div
@@ -58,16 +58,16 @@ export function AboutHero() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Executive positioning */}
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#F8F6F0]/25 bg-[#11261C]/70 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-[#C8B69E] uppercase">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#F4F2EA]/25 bg-[#2F1E0E]/70 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-[#C8B69E] uppercase">
               <span>Profil Resmi • Dari Hutan ke Cangkir</span>
             </div>
 
-            <h1 className="mt-5 font-serif text-3xl leading-[1.18] font-semibold tracking-tight text-[#F8F6F0] sm:text-4xl lg:text-[2.75rem]">
+            <h1 className="mt-5 font-serif text-3xl leading-[1.18] font-semibold tracking-tight text-[#F4F2EA] sm:text-4xl lg:text-[2.75rem]">
               Membangun Ulang Standar Pengelolaan Kebun Kopi
               Pegunungan—Berbasis Lapangan, Transparan secara Digital.
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EFECE3]/90 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EAE4D7]/90 sm:text-lg">
               SiTopiRimba hadir sebagai mitra strategis bagi pemilik lahan,
               investor, dan pemangku kepentingan yang ingin memulihkan dan
               mengelola kebun kopi skala 0,5 – 2 hektar di Jawa Barat dengan
@@ -83,7 +83,7 @@ export function AboutHero() {
                 <a
                   key={item.href}
                   href={item.href}
-                  className="rounded-full border border-[#F8F6F0]/20 bg-[#11261C]/55 px-3.5 py-1.5 text-xs font-medium text-[#EFECE3] transition-colors hover:border-[#25D366]/60 hover:bg-[#11261C] hover:text-[#F8F6F0]"
+                  className="rounded-full border border-[#F4F2EA]/20 bg-[#2F1E0E]/55 px-3.5 py-1.5 text-xs font-medium text-[#EAE4D7] transition-colors hover:border-[#25D366]/60 hover:bg-[#2F1E0E] hover:text-[#F4F2EA]"
                 >
                   {item.label}
                 </a>
@@ -93,13 +93,13 @@ export function AboutHero() {
             <div className="no-print mt-6 flex flex-wrap items-center gap-4 text-sm">
               <a
                 href="#manajemen-digital"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-bold text-[#0B2418] shadow-sm transition-colors hover:bg-[#1EBE5B]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 font-bold text-[#1F140A] shadow-sm transition-colors hover:bg-[#1EBE5B]"
               >
                 Lihat Ekosistem Digital
               </a>
               <Link
                 href="/portal/login"
-                className="font-medium text-[#EFECE3] underline underline-offset-4 transition-colors hover:text-[#F8F6F0]"
+                className="font-medium text-[#EAE4D7] underline underline-offset-4 transition-colors hover:text-[#F4F2EA]"
               >
                 Buka Demo Portal Klien →
               </Link>
@@ -108,7 +108,7 @@ export function AboutHero() {
 
           {/* Authentic identity collage */}
           <div className="grid grid-cols-12 items-stretch gap-3 lg:col-span-5">
-            <figure className="col-span-5 flex flex-col overflow-hidden rounded-2xl border border-[#F8F6F0]/20 bg-[#F4F2EA] shadow-xl">
+            <figure className="col-span-5 flex flex-col overflow-hidden rounded-2xl border border-[#F4F2EA]/20 bg-[#F4F2EA] shadow-xl">
               <div className="relative min-h-[210px] w-full flex-1">
                 <Image
                   src="/collection/profil-siluet.jpeg"
@@ -119,12 +119,12 @@ export function AboutHero() {
                   className="object-cover object-center"
                 />
               </div>
-              <figcaption className="shrink-0 bg-[#11261C] px-3 py-2.5 text-center text-[11px] font-medium text-[#C8B69E]">
+              <figcaption className="shrink-0 bg-[#2F1E0E] px-3 py-2.5 text-center text-[11px] font-medium text-[#C8B69E]">
                 Identitas Lapangan
               </figcaption>
             </figure>
 
-            <figure className="col-span-7 overflow-hidden rounded-2xl border border-[#F8F6F0]/20 bg-[#11261C] shadow-xl">
+            <figure className="col-span-7 overflow-hidden rounded-2xl border border-[#F4F2EA]/20 bg-[#2F1E0E] shadow-xl">
               <div className="relative aspect-[4/5] h-full w-full">
                 <Image
                   src="/collection/sertifikasi-kemnaker.jpeg"
@@ -135,10 +135,10 @@ export function AboutHero() {
                   className="object-cover object-[58%_25%]"
                 />
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#11261C]/90 via-transparent to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#2F1E0E]/90 via-transparent to-transparent"
                   aria-hidden="true"
                 />
-                <figcaption className="absolute right-0 bottom-0 left-0 flex items-center gap-1.5 p-3 text-[11px] font-semibold text-[#F8F6F0]">
+                <figcaption className="absolute right-0 bottom-0 left-0 flex items-center gap-1.5 p-3 text-[11px] font-semibold text-[#F4F2EA]">
                   <Award className="h-3.5 w-3.5 shrink-0 text-[#25D366]" aria-hidden="true" />
                   <span>Pelatihan Resmi Tersertifikasi</span>
                 </figcaption>
@@ -148,13 +148,13 @@ export function AboutHero() {
         </div>
 
         {/* Executive fact strip */}
-        <dl className="mt-12 grid gap-4 border-t border-[#F8F6F0]/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-12 grid gap-4 border-t border-[#F4F2EA]/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
           {EXECUTIVE_FACTS.map((fact) => {
             const Icon = fact.icon;
             return (
               <div
                 key={fact.label}
-                className="rounded-xl border border-[#F8F6F0]/12 bg-[#11261C]/50 p-4"
+                className="rounded-xl border border-[#F4F2EA]/12 bg-[#2F1E0E]/50 p-4"
               >
                 <div className="flex items-center gap-2 text-[#25D366]">
                   <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -162,10 +162,10 @@ export function AboutHero() {
                     {fact.label}
                   </dt>
                 </div>
-                <dd className="mt-2 font-serif text-xl font-semibold text-[#F8F6F0]">
+                <dd className="mt-2 font-serif text-xl font-semibold text-[#F4F2EA]">
                   {fact.value}
                 </dd>
-                <p className="mt-0.5 text-xs text-[#EFECE3]/75">{fact.detail}</p>
+                <p className="mt-0.5 text-xs text-[#EAE4D7]/75">{fact.detail}</p>
               </div>
             );
           })}

@@ -36,11 +36,12 @@ export const metadata: Metadata = {
       "Punya kebun kopi pegunungan yang terbengkalai? Kami bantu pulihkan hingga berproduksi berkelanjutan di Lembang, Cisarua, Cipanas, dan Sukajaya.",
     type: "website",
     locale: "id_ID",
+    images: [{ url: "/logo.png", width: 512, height: 512, alt: "Logo SiTopiRimba" }],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1B3B2B",
+  themeColor: "#5C3D1E",
   width: "device-width",
   initialScale: 1,
 };
@@ -55,7 +56,7 @@ export default function RootLayout({
       lang="id"
       className={`${fraunces.variable} ${plusJakartaSans.variable}`}
     >
-      <body className="min-h-screen bg-[#F8F6F0] text-[#1F2937] antialiased selection:bg-[#1B3B2B] selection:text-[#F8F6F0]">
+      <body className="min-h-screen bg-[#F4F2EA] text-[#1F2937] antialiased selection:bg-[#5C3D1E] selection:text-[#F4F2EA]">
         {children}
       </body>
     </html>

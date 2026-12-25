@@ -79,10 +79,10 @@ export function MetricsView({
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold tracking-[0.16em] text-[#4A3525] uppercase">
+          <p className="text-xs font-semibold tracking-[0.16em] text-[#73502E] uppercase">
             Pengukuran Jujur — Tanpa Klaim Palsu
           </p>
-          <h1 className="mt-1 font-serif text-2xl font-semibold text-[#1B3B2B] sm:text-3xl">
+          <h1 className="mt-1 font-serif text-2xl font-semibold text-[#5C3D1E] sm:text-3xl">
             KPI &amp; Logger Funnel Mingguan
           </h1>
         </div>
@@ -91,7 +91,7 @@ export function MetricsView({
           <button
             type="button"
             onClick={onLoadSample}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#1B3B2B]/20 bg-white px-4 py-2 text-xs font-semibold text-[#1B3B2B] hover:bg-[#EFECE3]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#5C3D1E]/20 bg-white px-4 py-2 text-xs font-semibold text-[#5C3D1E] hover:bg-[#EAE4D7]"
           >
             <Sparkles className="h-3.5 w-3.5 text-[#16A34A]" />
             Muat Simulasi
@@ -99,7 +99,7 @@ export function MetricsView({
           <button
             type="button"
             onClick={onClearMetrics}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#4A3525]/20 bg-white px-4 py-2 text-xs font-semibold text-[#4A3525] hover:bg-[#EFECE3]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#73502E]/20 bg-white px-4 py-2 text-xs font-semibold text-[#73502E] hover:bg-[#EAE4D7]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset ke 0
@@ -108,7 +108,7 @@ export function MetricsView({
       </div>
 
       {isSample && (
-        <div className="rounded-xl border border-[#4A3525]/25 bg-[#EFECE3] px-4 py-3 text-xs text-[#4A3525]">
+        <div className="rounded-xl border border-[#73502E]/25 bg-[#EAE4D7] px-4 py-3 text-xs text-[#73502E]">
           <strong>Mode Simulasi Aktif:</strong> Angka di bawah hanya contoh
           ilustrasi untuk menguji tampilan funnel &amp; grafik. Klik{" "}
           <strong>Reset ke 0</strong> atau catat data aktual dari GA4 dan WA
@@ -124,23 +124,23 @@ export function MetricsView({
           return (
             <article
               key={b.key}
-              className="flex flex-col justify-between rounded-2xl border border-[#1B3B2B]/12 bg-white p-5"
+              className="flex flex-col justify-between rounded-2xl border border-[#5C3D1E]/12 bg-white p-5"
             >
               <div>
                 <p className="text-xs font-medium text-[#4B5563]">{b.label}</p>
-                <p className="mt-2 font-serif text-3xl font-semibold text-[#1B3B2B] tabular-nums">
+                <p className="mt-2 font-serif text-3xl font-semibold text-[#5C3D1E] tabular-nums">
                   {val === null ? "—" : `${val}%`}
                 </p>
               </div>
               <div>
                 <div className="mt-3 flex items-center justify-between gap-2 text-[11px]">
-                  <span className="text-[#4A3525]">Target: {b.targetText}</span>
+                  <span className="text-[#73502E]">Target: {b.targetText}</span>
                   <span
                     className={`rounded-full px-2 py-0.5 font-semibold whitespace-nowrap ${
                       val === null
-                        ? "bg-[#EFECE3] text-[#4B5563]"
+                        ? "bg-[#EAE4D7] text-[#4B5563]"
                         : ok
-                          ? "bg-[#25D366]/20 text-[#11261C]"
+                          ? "bg-[#25D366]/20 text-[#2F1E0E]"
                           : "bg-[#9A3412]/10 text-[#9A3412]"
                     }`}
                   >
@@ -157,25 +157,25 @@ export function MetricsView({
       {/* Add Weekly Row Form */}
       <form
         onSubmit={handleAdd}
-        className="rounded-2xl border border-[#1B3B2B]/15 bg-white p-5 sm:p-6"
+        className="rounded-2xl border border-[#5C3D1E]/15 bg-white p-5 sm:p-6"
       >
-        <h2 className="font-serif text-lg font-semibold text-[#1B3B2B]">
+        <h2 className="font-serif text-lg font-semibold text-[#5C3D1E]">
           Catat Laporan Mingguan Baru
         </h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
           <div>
-            <label className="text-[11px] font-semibold text-[#1B3B2B]">
+            <label className="text-[11px] font-semibold text-[#5C3D1E]">
               Label Minggu
             </label>
             <input
               type="text"
               value={weekLabel}
               onChange={(e) => setWeekLabel(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="text-[11px] font-semibold text-[#1B3B2B]">
+            <label className="text-[11px] font-semibold text-[#5C3D1E]">
               Pengunjung
             </label>
             <input
@@ -183,11 +183,11 @@ export function MetricsView({
               min={0}
               value={visitors}
               onChange={(e) => setVisitors(Number(e.target.value))}
-              className="mt-1 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm tabular-nums"
+              className="mt-1 w-full rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 px-3 py-2 text-sm tabular-nums"
             />
           </div>
           <div>
-            <label className="text-[11px] font-semibold text-[#1B3B2B]">
+            <label className="text-[11px] font-semibold text-[#5C3D1E]">
               Klik WA
             </label>
             <input
@@ -195,11 +195,11 @@ export function MetricsView({
               min={0}
               value={waClicks}
               onChange={(e) => setWaClicks(Number(e.target.value))}
-              className="mt-1 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm tabular-nums"
+              className="mt-1 w-full rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 px-3 py-2 text-sm tabular-nums"
             />
           </div>
           <div>
-            <label className="text-[11px] font-semibold text-[#1B3B2B]">
+            <label className="text-[11px] font-semibold text-[#5C3D1E]">
               Lead 3 Foto
             </label>
             <input
@@ -207,11 +207,11 @@ export function MetricsView({
               min={0}
               value={qualifiedPhotos}
               onChange={(e) => setQualifiedPhotos(Number(e.target.value))}
-              className="mt-1 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm tabular-nums"
+              className="mt-1 w-full rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 px-3 py-2 text-sm tabular-nums"
             />
           </div>
           <div>
-            <label className="text-[11px] font-semibold text-[#1B3B2B]">
+            <label className="text-[11px] font-semibold text-[#5C3D1E]">
               Survei
             </label>
             <input
@@ -219,11 +219,11 @@ export function MetricsView({
               min={0}
               value={surveys}
               onChange={(e) => setSurveys(Number(e.target.value))}
-              className="mt-1 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm tabular-nums"
+              className="mt-1 w-full rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 px-3 py-2 text-sm tabular-nums"
             />
           </div>
           <div>
-            <label className="text-[11px] font-semibold text-[#1B3B2B]">
+            <label className="text-[11px] font-semibold text-[#5C3D1E]">
               Kontrak
             </label>
             <input
@@ -231,7 +231,7 @@ export function MetricsView({
               min={0}
               value={contracts}
               onChange={(e) => setContracts(Number(e.target.value))}
-              className="mt-1 w-full rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm tabular-nums"
+              className="mt-1 w-full rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 px-3 py-2 text-sm tabular-nums"
             />
           </div>
         </div>
@@ -241,11 +241,11 @@ export function MetricsView({
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="Catatan sumber trafik terbaik pekan ini (mis. Reels pruning Cisarua)"
-            className="flex-1 rounded-xl border border-[#1B3B2B]/20 bg-[#F8F6F0]/60 px-3 py-2 text-sm"
+            className="flex-1 rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 px-3 py-2 text-sm"
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1B3B2B] px-5 py-2.5 text-sm font-semibold text-[#F8F6F0] hover:bg-[#11261C]"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#5C3D1E] px-5 py-2.5 text-sm font-semibold text-[#F4F2EA] hover:bg-[#2F1E0E]"
           >
             <Plus className="h-4 w-4" />
             Simpan Minggu
@@ -254,9 +254,9 @@ export function MetricsView({
       </form>
 
       {/* Editable Table */}
-      <div className="overflow-x-auto rounded-2xl border border-[#1B3B2B]/15 bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-[#5C3D1E]/15 bg-white">
         <table className="w-full min-w-[740px] text-left text-sm">
-          <thead className="border-b border-[#1B3B2B]/10 bg-[#EFECE3]/70 text-xs font-semibold text-[#1B3B2B] uppercase">
+          <thead className="border-b border-[#5C3D1E]/10 bg-[#EAE4D7]/70 text-xs font-semibold text-[#5C3D1E] uppercase">
             <tr>
               <th className="px-4 py-3">Minggu</th>
               <th className="px-3 py-3 text-right">Pengunjung</th>
@@ -268,10 +268,10 @@ export function MetricsView({
               <th className="px-3 py-3 text-right">Hapus</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#4A3525]/10">
+          <tbody className="divide-y divide-[#73502E]/10">
             {metrics.map((m) => (
-              <tr key={m.id} className="hover:bg-[#F8F6F0]/50">
-                <td className="px-4 py-2.5 font-semibold whitespace-nowrap text-[#1B3B2B]">
+              <tr key={m.id} className="hover:bg-[#F4F2EA]/50">
+                <td className="px-4 py-2.5 font-semibold whitespace-nowrap text-[#5C3D1E]">
                   {m.weekLabel}
                 </td>
                 {(
@@ -294,7 +294,7 @@ export function MetricsView({
                           [field]: Math.max(0, Number(e.target.value) || 0),
                         })
                       }
-                      className="w-18 rounded-lg border border-transparent bg-transparent px-2 py-1 text-right text-sm tabular-nums hover:border-[#1B3B2B]/20 focus:border-[#1B3B2B] focus:bg-white focus:outline-none"
+                      className="w-18 rounded-lg border border-transparent bg-transparent px-2 py-1 text-right text-sm tabular-nums hover:border-[#5C3D1E]/20 focus:border-[#5C3D1E] focus:bg-white focus:outline-none"
                     />
                   </td>
                 ))}

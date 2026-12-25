@@ -53,27 +53,27 @@ export function VisionMission() {
   return (
     <section
       id="visi-misi"
-      className="border-b border-[#1B3B2B]/10 bg-[#EFECE3] py-16 sm:py-24"
+      className="border-b border-[#5C3D1E]/10 bg-[#EAE4D7] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.18em] text-[#4A3525] uppercase">
+          <p className="text-xs font-semibold tracking-[0.18em] text-[#73502E] uppercase">
             02 • Visi, Misi &amp; Nilai Inti
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#1B3B2B] sm:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#5C3D1E] sm:text-4xl">
             Arah Jangka Panjang yang Menjadi Pegangan Kami
           </h2>
         </div>
 
         {/* High-contrast Vision Feature Card */}
-        <div className="mt-10 rounded-2xl bg-[#11261C] p-8 text-[#F8F6F0] shadow-lg sm:p-10">
+        <div className="mt-10 rounded-2xl bg-[#2F1E0E] p-8 text-[#F4F2EA] shadow-lg sm:p-10">
           <div className="flex items-center gap-2 text-[#25D366]">
             <Eye className="h-5 w-5 shrink-0" aria-hidden="true" />
             <span className="text-xs font-bold tracking-[0.2em] uppercase">
               Visi SiTopiRimba
             </span>
           </div>
-          <blockquote className="mt-4 max-w-4xl font-serif text-2xl leading-snug font-medium text-[#F8F6F0] sm:text-3xl">
+          <blockquote className="mt-4 max-w-4xl font-serif text-2xl leading-snug font-medium text-[#F4F2EA] sm:text-3xl">
             Menjadi mitra pengelolaan kebun kopi pegunungan paling tepercaya di
             Indonesia yang menyatukan keahlian agronomi lapangan, pemberdayaan
             masyarakat hutan, dan transparansi manajemen digital.
@@ -82,8 +82,8 @@ export function VisionMission() {
 
         {/* 4 Mission Pillars */}
         <div className="mt-8">
-          <div className="mb-4 flex items-center gap-2 text-[#1B3B2B]">
-            <Target className="h-5 w-5 text-[#4A3525]" aria-hidden="true" />
+          <div className="mb-4 flex items-center gap-2 text-[#5C3D1E]">
+            <Target className="h-5 w-5 text-[#73502E]" aria-hidden="true" />
             <h3 className="font-serif text-xl font-semibold sm:text-2xl">
               Misi Kami
             </h3>
@@ -93,13 +93,13 @@ export function VisionMission() {
             {MISSIONS.map((m) => (
               <article
                 key={m.number}
-                className="flex gap-4 rounded-2xl border border-[#1B3B2B]/12 bg-[#F8F6F0] p-6"
+                className="flex gap-4 rounded-2xl border border-[#5C3D1E]/12 bg-[#F4F2EA] p-6"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1B3B2B] font-serif text-sm font-bold text-[#F8F6F0]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5C3D1E] font-serif text-sm font-bold text-[#F4F2EA]">
                   {m.number}
                 </span>
                 <div>
-                  <h4 className="font-serif text-lg font-semibold text-[#1B3B2B]">
+                  <h4 className="font-serif text-lg font-semibold text-[#5C3D1E]">
                     {m.title}
                   </h4>
                   <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
@@ -118,12 +118,12 @@ export function VisionMission() {
             return (
               <article
                 key={val.title}
-                className="rounded-2xl border border-[#4A3525]/15 bg-white p-6"
+                className="rounded-2xl border border-[#73502E]/15 bg-white p-6"
               >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#4A3525]/10 text-[#4A3525]">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#73502E]/10 text-[#73502E]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h4 className="mt-4 font-serif text-lg font-semibold text-[#1B3B2B]">
+                <h4 className="mt-4 font-serif text-lg font-semibold text-[#5C3D1E]">
                   {val.title}
                 </h4>
                 <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">

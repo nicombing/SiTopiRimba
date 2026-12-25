@@ -35,15 +35,15 @@ export function ProblemSection() {
   return (
     <section
       id="masalah-kebun"
-      className="topo-pattern border-b border-[#1B3B2B]/10 bg-[#F8F6F0] py-16 sm:py-24"
+      className="topo-pattern border-b border-[#5C3D1E]/10 bg-[#F4F2EA] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.18em] text-[#4A3525] uppercase">
+          <p className="text-xs font-semibold tracking-[0.18em] text-[#73502E] uppercase">
             Realita Pemilik Lahan Pegunungan
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#1B3B2B] sm:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#5C3D1E] sm:text-4xl">
             Kebun Kopi Berubah Jadi Semak Belukar?
           </h2>
           <p className="mt-3.5 text-base leading-relaxed text-[#4B5563]">
@@ -64,19 +64,19 @@ export function ProblemSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="flex flex-col justify-between rounded-2xl border border-[#4A3525]/12 bg-white p-7 shadow-[0_2px_12px_rgba(27,59,43,0.04)] transition-shadow hover:shadow-[0_8px_24px_rgba(27,59,43,0.08)]"
+                className="flex flex-col justify-between rounded-2xl border border-[#73502E]/12 bg-white p-7 shadow-[0_2px_12px_rgba(92,61,30,0.04)] transition-shadow hover:shadow-[0_8px_24px_rgba(92,61,30,0.08)]"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#1B3B2B]/8 text-[#1B3B2B]">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#5C3D1E]/8 text-[#5C3D1E]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
-                    <span className="font-serif text-sm font-semibold text-[#4A3525]/60">
+                    <span className="font-serif text-sm font-semibold text-[#73502E]/60">
                       {item.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 font-serif text-xl font-semibold text-[#1B3B2B]">
+                  <h3 className="mt-6 font-serif text-xl font-semibold text-[#5C3D1E]">
                     {item.title}
                   </h3>
 
@@ -85,7 +85,7 @@ export function ProblemSection() {
                   </p>
                 </div>
 
-                <p className="mt-6 border-t border-[#4A3525]/10 pt-4 text-xs leading-relaxed text-[#4B5563]">
+                <p className="mt-6 border-t border-[#73502E]/10 pt-4 text-xs leading-relaxed text-[#4B5563]">
                   {item.note}
                 </p>
               </motion.article>
