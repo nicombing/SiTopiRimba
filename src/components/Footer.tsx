@@ -83,22 +83,22 @@ export function Footer() {
             © 2026 SiTopiRimba — Dari Hutan ke Cangkir. Seluruh hak cipta
             dilindungi.
           </p>
-          <div className="flex items-center gap-5">
-            <a href="#masalah-kebun" className="hover:text-[#F8F6F0]">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link href="/about" className="hover:text-[#F8F6F0]">
+              Tentang Kami
+            </Link>
+            <Link href="/#masalah-kebun" className="hover:text-[#F8F6F0]">
               Masalah Kebun
-            </a>
-            <a href="#cara-kerja" className="hover:text-[#F8F6F0]">
+            </Link>
+            <Link href="/#cara-kerja" className="hover:text-[#F8F6F0]">
               Cara Kerja
-            </a>
-            <a href="#layanan" className="hover:text-[#F8F6F0]">
+            </Link>
+            <Link href="/#layanan" className="hover:text-[#F8F6F0]">
               Layanan
-            </a>
-            <a href="#profil" className="hover:text-[#F8F6F0]">
-              Profil
-            </a>
-            <a href="#dokumentasi" className="hover:text-[#F8F6F0]">
+            </Link>
+            <Link href="/#dokumentasi" className="hover:text-[#F8F6F0]">
               Dokumentasi
-            </a>
+            </Link>
             <Link href="/portal" className="hover:text-[#F8F6F0]">
               Portal Klien
             </Link>

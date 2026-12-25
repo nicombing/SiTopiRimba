@@ -58,3 +58,19 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Clean PDF / print handout styling for executive meetings */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

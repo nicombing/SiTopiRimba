@@ -1,17 +1,18 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { Menu, X, MessageCircle } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BrandMark } from "./BrandMark";
 import { DEFAULT_ASSESSMENT_WA_URL } from "@/lib/whatsapp";
 
 const NAV_LINKS = [
-  { label: "Masalah Kebun", href: "#masalah-kebun" },
-  { label: "Cara Kerja", href: "#cara-kerja" },
-  { label: "Layanan", href: "#layanan" },
-  { label: "Profil", href: "#profil" },
-  { label: "Dokumentasi", href: "#dokumentasi" },
+  { label: "Masalah Kebun", href: "/#masalah-kebun" },
+  { label: "Cara Kerja", href: "/#cara-kerja" },
+  { label: "Layanan", href: "/#layanan" },
+  { label: "Tentang", href: "/about" },
+  { label: "Dokumentasi", href: "/#dokumentasi" },
 ];
 
 export function Navbar() {
@@ -27,7 +28,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`no-print sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
           ? "border-b border-[#1B3B2B]/10 bg-[#F8F6F0]/95 shadow-[0_2px_16px_rgba(27,59,43,0.06)] backdrop-blur-md"
           : "border-b border-transparent bg-[#F8F6F0]/90 backdrop-blur-sm"
@@ -35,8 +36,8 @@ export function Navbar() {
     >
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand */}
-        <a
-          href="#"
+        <Link
+          href="/"
           className="group flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B3B2B]"
         >
           <BrandMark className="h-10 w-10 shrink-0 transition-transform duration-300 group-hover:scale-[1.03]" />
@@ -48,18 +49,18 @@ export function Navbar() {
               Dari Hutan ke Cangkir
             </span>
           </div>
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <nav aria-label="Navigasi Utama" className="hidden items-center gap-6 lg:flex">
           {NAV_LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="text-sm font-medium text-[#1F2937]/85 transition-colors hover:text-[#1B3B2B] focus-visible:rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B3B2B]"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -102,14 +103,14 @@ export function Navbar() {
           >
             <div className="flex flex-col space-y-1 px-4 pt-3 pb-5">
               {NAV_LINKS.map((link) => (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
                   className="rounded-lg px-3 py-3 text-base font-medium text-[#1F2937] transition-colors hover:bg-[#1B3B2B]/5 hover:text-[#1B3B2B]"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
               <div className="pt-3">
                 <a

@@ -242,7 +242,7 @@ export function ProofSection() {
           <div className="relative overflow-hidden rounded-2xl border border-[#1B3B2B]/15 bg-[#1B3B2B] lg:col-span-5">
             <div className="relative h-64 w-full lg:h-full lg:min-h-[360px]">
               <Image
-                src="/collection/pembibitan-menyiram.jpeg"
+                src="/collection/pembibitan-polybag.jpeg"
                 alt="Dokumentasi pembibitan kopi: praktisi menyiram bibit dalam polybag di bawah naungan paranet"
                 fill
                 sizes="(max-width: 1024px) 100vw, 450px"

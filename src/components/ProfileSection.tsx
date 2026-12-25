@@ -1,10 +1,11 @@
 import React from "react";
 import Image from "next/image";
-import { Award, Sprout } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Award, Sprout } from "lucide-react";
 
 const GALLERY = [
   {
-    src: "/collection/pembibitan-polybag.jpeg",
+    src: "/collection/pembibitan-menyiram.jpeg",
     alt: "Tim mengisi polybag dengan media tanam dan menata bibit kopi di bedengan berpaparan bambu",
     caption: "Pengisian media tanam & penataan polybag",
   },
@@ -14,7 +15,7 @@ const GALLERY = [
     caption: "Seleksi dan pemindahan bibit",
   },
   {
-    src: "/collection/pembibitan-menyiram.jpeg",
+    src: "/collection/pembibitan-polybag.jpeg",
     alt: "Praktisi menyiram ratusan bibit kopi dalam polybag di bawah naungan paranet",
     caption: "Penyiraman rutin di bawah naungan",
   },
@@ -62,6 +63,13 @@ export function ProfileSection() {
                 dengan benar. Itulah cara kami mengelola kebun kopi pegunungan
                 milik Anda.
               </p>
+              <Link
+                href="/about"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B3B2B] transition-colors hover:text-[#4A3525]"
+              >
+                <span>Baca Profil, Visi &amp; Misi Lengkap</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </figcaption>
           </figure>
 
@@ -132,6 +140,7 @@ export function ProfileSection() {
               controls
               playsInline
               preload="metadata"
+              poster="/collection/pembibitan-tim.jpeg"
               aria-label="Video dokumentasi kegiatan lapangan SiTopiRimba"
               className="mx-auto aspect-[478/850] w-full max-w-[260px] rounded-xl bg-[#11261C] object-cover"
             >
