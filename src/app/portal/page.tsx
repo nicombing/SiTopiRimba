@@ -31,8 +31,8 @@ async function ProjectList() {
   if (projects.length === 0) {
     const staff = await isStaff(user.email);
     return (
-      <div className="rounded-2xl border border-[#5C3D1E]/15 bg-white p-6 sm:p-8">
-        <h1 className="font-serif text-2xl font-semibold text-[#5C3D1E]">
+      <div className="rounded-2xl border border-[#1C1510]/15 bg-white p-6 sm:p-8">
+        <h1 className="font-serif text-2xl font-semibold text-[#1C1510]">
           Belum ada proyek
         </h1>
         <p className="mt-2 max-w-prose text-sm leading-relaxed text-[#4B5563]">
@@ -44,7 +44,7 @@ async function ProjectList() {
         {staff && (
           <Link
             href="/admin"
-            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#5C3D1E] hover:underline"
+            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#1C1510] hover:underline"
           >
             Buka panel admin <ArrowRight className="h-4 w-4" />
           </Link>
@@ -55,7 +55,7 @@ async function ProjectList() {
 
   return (
     <div>
-      <h1 className="font-serif text-2xl font-semibold text-[#5C3D1E] sm:text-3xl">
+      <h1 className="font-serif text-2xl font-semibold text-[#1C1510] sm:text-3xl">
         Proyek Anda
       </h1>
       <ul className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -65,20 +65,20 @@ async function ProjectList() {
             <li key={p.id}>
               <Link
                 href={`/portal/${p.id}`}
-                className="block rounded-2xl border border-[#73502E]/12 bg-white p-5 shadow-[0_2px_12px_rgba(92,61,30,0.04)] transition-shadow hover:shadow-[0_8px_24px_rgba(92,61,30,0.08)]"
+                className="block rounded-2xl border border-[#9E6B3B]/12 bg-white p-5 shadow-[0_2px_12px_rgba(28,21,16,0.04)] transition-shadow hover:shadow-[0_8px_24px_rgba(28,21,16,0.08)]"
               >
-                <p className="text-xs font-semibold text-[#73502E]">
+                <p className="text-xs font-semibold text-[#9E6B3B]">
                   Layanan {p.service_type} · {PROJECT_STATUS_LABELS[p.status]}
                 </p>
-                <h2 className="mt-1 font-serif text-xl font-semibold text-[#5C3D1E]">
+                <h2 className="mt-1 font-serif text-xl font-semibold text-[#1C1510]">
                   {p.plot_name}
                 </h2>
                 <p className="mt-1 text-sm text-[#4B5563]">
                   {SERVICE_LABELS[p.service_type].name}
                 </p>
-                <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#5C3D1E]/10">
+                <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#1C1510]/10">
                   <div
-                    className="h-full rounded-full bg-[#5C3D1E]"
+                    className="h-full rounded-full bg-[#1C1510]"
                     style={{ width: `${pct}%` }}
                   />
                 </div>

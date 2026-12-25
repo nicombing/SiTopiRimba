@@ -12,7 +12,7 @@ export function FloatingWhatsApp() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Konsultasi Gratis via WhatsApp"
-        className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3.5 text-sm font-bold text-[#1F140A] shadow-[0_8px_24px_rgba(47,30,14,0.35)] ring-2 ring-[#F4F2EA]/90 transition-transform active:scale-95"
+        className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3.5 text-sm font-bold text-[#120D0A] shadow-[0_8px_24px_rgba(18,13,10,0.35)] ring-2 ring-[#FAF7F2]/90 transition-transform active:scale-95"
       >
         <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
         <span>Konsultasi WA</span>

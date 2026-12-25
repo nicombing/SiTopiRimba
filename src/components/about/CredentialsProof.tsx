@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { Award, Building2, MapPin, Sprout, Users } from "lucide-react";
+import { SectionBeans } from "@/components/CoffeeBeanParallax";
 
 const GALLERY = [
   {
@@ -51,14 +52,15 @@ export function CredentialsProof() {
   return (
     <section
       id="kredibilitas"
-      className="border-b border-[#5C3D1E]/10 bg-[#EAE4D7] py-16 sm:py-24"
+      className="relative overflow-hidden border-b border-[#1C1510]/10 bg-[#F1EAE0] py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <SectionBeans variant="green-left" />
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.18em] text-[#73502E] uppercase">
+          <p className="text-xs font-semibold tracking-[0.18em] text-[#9E6B3B] uppercase">
             04 • Kredibilitas &amp; Bukti Lapangan
           </p>
-          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#5C3D1E] sm:text-4xl">
+          <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#1C1510] sm:text-4xl">
             Dokumentasi Nyata di Balik Setiap Komitmen
           </h2>
           <p className="mt-3.5 text-base leading-relaxed text-[#4B5563]">
@@ -75,12 +77,12 @@ export function CredentialsProof() {
             return (
               <article
                 key={item.title}
-                className="rounded-2xl border border-[#5C3D1E]/12 bg-[#F4F2EA] p-5"
+                className="rounded-2xl border border-[#1C1510]/12 bg-[#FAF7F2] p-5"
               >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#5C3D1E] text-[#F4F2EA]">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#1C1510] text-[#FAF7F2]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h3 className="mt-4 font-serif text-lg font-semibold text-[#5C3D1E]">
+                <h3 className="mt-4 font-serif text-lg font-semibold text-[#1C1510]">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
@@ -93,8 +95,8 @@ export function CredentialsProof() {
 
         {/* Real Field Gallery */}
         <div className="mt-10">
-          <div className="mb-4 flex items-center gap-2 text-[#5C3D1E]">
-            <Sprout className="h-5 w-5 text-[#73502E]" aria-hidden="true" />
+          <div className="mb-4 flex items-center gap-2 text-[#1C1510]">
+            <Sprout className="h-5 w-5 text-[#9E6B3B]" aria-hidden="true" />
             <h3 className="font-serif text-xl font-semibold">
               Arsip Kegiatan Pembibitan
             </h3>
@@ -102,7 +104,7 @@ export function CredentialsProof() {
           <ul className="grid gap-4 sm:grid-cols-3">
             {GALLERY.map((item) => (
               <li key={item.src}>
-                <figure className="overflow-hidden rounded-2xl border border-[#73502E]/15 bg-white">
+                <figure className="overflow-hidden rounded-2xl border border-[#9E6B3B]/15 bg-white">
                   <div className="relative aspect-[4/3] w-full">
                     <Image
                       src={item.src}
@@ -122,26 +124,26 @@ export function CredentialsProof() {
         </div>
 
         {/* Field Video Card */}
-        <div className="no-print mt-6 grid items-center gap-6 rounded-2xl border border-[#5C3D1E]/15 bg-[#5C3D1E] p-5 sm:grid-cols-[minmax(0,220px)_1fr] sm:gap-8 sm:p-6">
+        <div className="no-print mt-6 grid items-center gap-6 rounded-2xl border border-[#1C1510]/15 bg-[#1C1510] p-5 sm:grid-cols-[minmax(0,220px)_1fr] sm:gap-8 sm:p-6">
           <video
             controls
             playsInline
             preload="metadata"
             poster="/collection/pembibitan-tim.jpeg"
             aria-label="Video dokumentasi lapangan SiTopiRimba"
-            className="mx-auto aspect-[478/850] w-full max-w-[220px] rounded-xl bg-[#2F1E0E] object-cover"
+            className="mx-auto aspect-[478/850] w-full max-w-[220px] rounded-xl bg-[#120D0A] object-cover"
           >
             <source src="/collection/dokumentasi-lapangan.mp4" type="video/mp4" />
             Peramban Anda tidak mendukung pemutaran video.
           </video>
-          <div className="text-[#F4F2EA]">
-            <p className="text-xs font-semibold tracking-widest text-[#C8B69E] uppercase">
+          <div className="text-[#FAF7F2]">
+            <p className="text-xs font-semibold tracking-widest text-[#DFBC94] uppercase">
               Cuplikan Lapangan (10 Detik)
             </p>
             <h4 className="mt-2 font-serif text-2xl font-semibold">
               Bukti Kerja Nyata, Bukan Sekadar Presentasi
             </h4>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#EAE4D7]/85">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#F1EAE0]/85">
               Setiap sesi pertemuan dapat disertai peninjauan langsung ke
               kegiatan pembibitan atau demo live Portal Klien agar mitra dan
               investor dapat menilai kesiapan operasional secara objektif.

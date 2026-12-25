@@ -17,7 +17,7 @@ export function HeroSection() {
   return (
     <section
       aria-label="Pengantar SiTopiRimba"
-      className="relative overflow-hidden bg-[#5C3D1E]"
+      className="relative overflow-hidden bg-[#1C1510]"
     >
       {/* Background Highland Plantation Visual */}
       <div className="absolute inset-0">
@@ -29,13 +29,21 @@ export function HeroSection() {
           sizes="100vw"
           className="object-cover object-center opacity-55"
         />
-        {/* Grounded deep forest editorial scrim for guaranteed high contrast */}
+        {/* Grounded specialty dark-roast scrim with warm golden crema glow */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#2F1E0E]/95 via-[#5C3D1E]/88 to-[#5C3D1E]/55"
+          className="absolute inset-0 bg-gradient-to-r from-[#120D0A]/94 via-[#1C1510]/82 to-[#1C1510]/48"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#2F1E0E]/90 via-transparent to-[#2F1E0E]/35"
+          className="absolute inset-0 bg-gradient-to-t from-[#120D0A]/90 via-transparent to-[#120D0A]/30"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 opacity-45"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 55% 45% at 75% 25%, rgba(176,125,75,0.28), transparent 70%)",
+          }}
           aria-hidden="true"
         />
       </div>
@@ -49,20 +57,20 @@ export function HeroSection() {
             transition={{ duration: 0.55, ease: "easeOut" }}
             className="lg:col-span-8"
           >
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#F4F2EA]/25 bg-[#2F1E0E]/70 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#EAE4D7] backdrop-blur-sm">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#FAF7F2]/25 bg-[#120D0A]/70 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#F1EAE0] backdrop-blur-sm">
               <MapPin className="h-3.5 w-3.5 text-[#25D366]" aria-hidden="true" />
               <span>Rehabilitasi &amp; Pengelolaan Kebun Kopi Jawa Barat</span>
             </div>
 
-            <h1 className="font-serif text-3xl leading-[1.18] font-semibold tracking-tight text-[#F4F2EA] sm:text-4xl lg:text-[2.85rem]">
+            <h1 className="font-serif text-3xl leading-[1.18] font-semibold tracking-tight text-[#FAF7F2] sm:text-4xl lg:text-[2.85rem]">
               Punya Kebun Kopi Pegunungan yang Terbengkalai? Kami Bantu Pulihkan
               Hingga Berproduksi Berkelanjutan.
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#EAE4D7]/90 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#F1EAE0]/90 sm:text-lg">
               Layanan survei, rehabilitasi, dan pendampingan perawatan kebun kopi
               skala 0,5 – 2 hektar di kawasan{" "}
-              <span className="font-semibold text-[#F4F2EA]">
+              <span className="font-semibold text-[#FAF7F2]">
                 Lembang, Cisarua, Cipanas, dan Sukajaya.
               </span>
             </p>
@@ -73,7 +81,7 @@ export function HeroSection() {
                 href={DEFAULT_ASSESSMENT_WA_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-7 py-4 text-base font-bold text-[#1F140A] shadow-[0_8px_24px_rgba(37,211,102,0.28)] transition-all hover:-translate-y-0.5 hover:bg-[#1EBE5B] hover:shadow-[0_12px_28px_rgba(37,211,102,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4F2EA] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#25D366] px-7 py-4 text-base font-bold text-[#120D0A] shadow-[0_8px_24px_rgba(37,211,102,0.28)] transition-all hover:-translate-y-0.5 hover:bg-[#1EBE5B] hover:shadow-[0_12px_28px_rgba(37,211,102,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF7F2] sm:w-auto"
               >
                 <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <span>Cek Kondisi Kebunmu, Gratis</span>
@@ -81,7 +89,7 @@ export function HeroSection() {
 
               <a
                 href="#dokumentasi"
-                className="inline-flex items-center gap-2 rounded-full px-3 py-2.5 text-sm font-medium text-[#EAE4D7] underline-offset-4 transition-colors hover:text-[#F4F2EA] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4F2EA]"
+                className="inline-flex items-center gap-2 rounded-full px-3 py-2.5 text-sm font-medium text-[#F1EAE0] underline-offset-4 transition-colors hover:text-[#FAF7F2] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF7F2]"
               >
                 <span>Lihat Dokumentasi Perawatan</span>
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -89,20 +97,20 @@ export function HeroSection() {
             </div>
 
             {/* Trust Strip */}
-            <div className="mt-9 border-t border-[#F4F2EA]/15 pt-5">
-              <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium tracking-wide text-[#EAE4D7]/85 sm:text-sm">
+            <div className="mt-9 border-t border-[#FAF7F2]/15 pt-5">
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-medium tracking-wide text-[#F1EAE0]/85 sm:text-sm">
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5 text-[#25D366]" aria-hidden="true" />
                   Survei Area Jabodetabek &amp; Bandung
                 </span>
-                <span className="text-[#F4F2EA]/35" aria-hidden="true">
+                <span className="text-[#FAF7F2]/35" aria-hidden="true">
                   •
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CalendarClock className="h-3.5 w-3.5 text-[#25D366]" aria-hidden="true" />
                   Pendampingan Terukur 3 Bulan
                 </span>
-                <span className="text-[#F4F2EA]/35" aria-hidden="true">
+                <span className="text-[#FAF7F2]/35" aria-hidden="true">
                   •
                 </span>
                 <span className="inline-flex items-center gap-1.5">
@@ -119,10 +127,10 @@ export function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.12, ease: "easeOut" }}
             aria-label="Ringkasan Cakupan Lapangan"
-            className="rounded-2xl border border-[#F4F2EA]/15 bg-[#2F1E0E]/80 p-6 text-[#F4F2EA] shadow-xl backdrop-blur-md lg:col-span-4"
+            className="rounded-2xl border border-[#FAF7F2]/15 bg-[#120D0A]/80 p-6 text-[#FAF7F2] shadow-xl backdrop-blur-md lg:col-span-4"
           >
-            <div className="flex items-center justify-between border-b border-[#F4F2EA]/12 pb-4">
-              <span className="text-xs font-semibold tracking-widest text-[#C8B69E] uppercase">
+            <div className="flex items-center justify-between border-b border-[#FAF7F2]/12 pb-4">
+              <span className="text-xs font-semibold tracking-widest text-[#DFBC94] uppercase">
                 Fokus Pendampingan
               </span>
               <Sprout className="h-4 w-4 text-[#25D366]" aria-hidden="true" />
@@ -130,20 +138,20 @@ export function HeroSection() {
 
             <dl className="mt-4 space-y-4 text-sm">
               <div>
-                <dt className="text-xs text-[#EAE4D7]/65">Skala Lahan Ideal</dt>
-                <dd className="mt-0.5 font-serif text-lg font-medium text-[#F4F2EA]">
+                <dt className="text-xs text-[#F1EAE0]/65">Skala Lahan Ideal</dt>
+                <dd className="mt-0.5 font-serif text-lg font-medium text-[#FAF7F2]">
                   0,5 – 2 Hektar
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#EAE4D7]/65">Wilayah Survei Langsung</dt>
-                <dd className="mt-0.5 font-medium text-[#F4F2EA]">
+                <dt className="text-xs text-[#F1EAE0]/65">Wilayah Survei Langsung</dt>
+                <dd className="mt-0.5 font-medium text-[#FAF7F2]">
                   Lembang, Cisarua, Cipanas &amp; Sukajaya
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#EAE4D7]/65">Langkah Awal (Gratis)</dt>
-                <dd className="mt-0.5 text-[#EAE4D7]/90">
+                <dt className="text-xs text-[#F1EAE0]/65">Langkah Awal (Gratis)</dt>
+                <dd className="mt-0.5 text-[#F1EAE0]/90">
                   Kirim lokasi kecamatan, luas lahan, &amp; 3 foto kebun via WhatsApp
                   untuk diagnosa awal 15 menit.
                 </dd>
@@ -152,7 +160,7 @@ export function HeroSection() {
 
             <a
               href="#konsultasi"
-              className="mt-5 inline-flex w-full items-center justify-center rounded-xl border border-[#F4F2EA]/25 bg-[#F4F2EA]/10 px-4 py-2.5 text-xs font-semibold text-[#F4F2EA] transition-colors hover:bg-[#F4F2EA]/20"
+              className="mt-5 inline-flex w-full items-center justify-center rounded-xl border border-[#FAF7F2]/25 bg-[#FAF7F2]/10 px-4 py-2.5 text-xs font-semibold text-[#FAF7F2] transition-colors hover:bg-[#FAF7F2]/20"
             >
               Siapkan Data Kebun dalam 30 Detik →
             </a>

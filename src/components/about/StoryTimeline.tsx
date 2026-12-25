@@ -1,5 +1,6 @@
 import React from "react";
 import { AlertCircle, CheckCircle2, Compass } from "lucide-react";
+import { SectionBeans } from "@/components/CoffeeBeanParallax";
 
 const MILESTONES = [
   {
@@ -32,20 +33,21 @@ export function StoryTimeline() {
   return (
     <section
       id="filosofi"
-      className="topo-pattern border-b border-[#5C3D1E]/10 bg-[#F4F2EA] py-16 sm:py-24"
+      className="topo-pattern relative overflow-hidden border-b border-[#1C1510]/10 bg-[#FAF7F2] py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <SectionBeans variant="green-right" />
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Philosophy Header */}
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
-            <p className="text-xs font-semibold tracking-[0.18em] text-[#73502E] uppercase">
+            <p className="text-xs font-semibold tracking-[0.18em] text-[#9E6B3B] uppercase">
               01 • Filosofi &amp; Latar Belakang
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#5C3D1E] sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#1C1510] sm:text-4xl">
               Mengapa Bernama SiTopiRimba?
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#4B5563] sm:text-base">
-              <strong className="font-semibold text-[#5C3D1E]">
+              <strong className="font-semibold text-[#1C1510]">
                 Topi rimba
               </strong>{" "}
               bukan sekadar simbol. Ia adalah atribut orang yang benar-benar
@@ -55,7 +57,7 @@ export function StoryTimeline() {
             </p>
             <p className="mt-3 text-sm leading-relaxed text-[#4B5563] sm:text-base">
               Tagline{" "}
-              <strong className="font-semibold text-[#73502E]">
+              <strong className="font-semibold text-[#9E6B3B]">
                 &ldquo;Dari Hutan ke Cangkir&rdquo;
               </strong>{" "}
               mencerminkan keyakinan kami: kopi berkualitas tidak lahir di meja
@@ -67,8 +69,8 @@ export function StoryTimeline() {
 
           {/* Problem vs New Standard Contrast */}
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-            <article className="rounded-2xl border border-[#73502E]/20 bg-white p-6">
-              <div className="flex items-center gap-2 text-[#73502E]">
+            <article className="rounded-2xl border border-[#9E6B3B]/20 bg-white p-6">
+              <div className="flex items-center gap-2 text-[#9E6B3B]">
                 <AlertCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <h3 className="font-serif text-lg font-semibold">
                   Realitas Lama di Lapangan
@@ -94,14 +96,14 @@ export function StoryTimeline() {
               </ul>
             </article>
 
-            <article className="rounded-2xl border border-[#5C3D1E]/25 bg-[#5C3D1E] p-6 text-[#F4F2EA]">
+            <article className="rounded-2xl border border-[#1C1510]/25 bg-[#1C1510] p-6 text-[#FAF7F2]">
               <div className="flex items-center gap-2 text-[#25D366]">
                 <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <h3 className="font-serif text-lg font-semibold text-[#F4F2EA]">
+                <h3 className="font-serif text-lg font-semibold text-[#FAF7F2]">
                   Pendekatan SiTopiRimba
                 </h3>
               </div>
-              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#EAE4D7]/90">
+              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#F1EAE0]/90">
                 <li>
                   • Survei awal jujur berbasis kondisi tanah, naungan, dan
                   kesehatan pohon nyata.
@@ -124,9 +126,9 @@ export function StoryTimeline() {
         </div>
 
         {/* Founding Journey Milestones */}
-        <div className="mt-14 rounded-2xl border border-[#5C3D1E]/12 bg-white p-6 sm:p-8">
-          <div className="flex items-center gap-2 text-[#5C3D1E]">
-            <Compass className="h-5 w-5 text-[#73502E]" aria-hidden="true" />
+        <div className="mt-14 rounded-2xl border border-[#1C1510]/12 bg-white p-6 sm:p-8">
+          <div className="flex items-center gap-2 text-[#1C1510]">
+            <Compass className="h-5 w-5 text-[#9E6B3B]" aria-hidden="true" />
             <h3 className="font-serif text-xl font-semibold sm:text-2xl">
               Perjalanan Pembentukan &amp; Evolusi
             </h3>
@@ -136,18 +138,18 @@ export function StoryTimeline() {
             {MILESTONES.map((item, idx) => (
               <li
                 key={item.phase}
-                className="relative flex flex-col border-t-2 border-[#5C3D1E]/20 pt-4"
+                className="relative flex flex-col border-t-2 border-[#1C1510]/20 pt-4"
               >
-                <span className="inline-flex w-fit items-center rounded-full bg-[#EAE4D7] px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#73502E]">
+                <span className="inline-flex w-fit items-center rounded-full bg-[#F1EAE0] px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#9E6B3B]">
                   {item.phase}
                 </span>
                 <span
-                  className="mt-2 font-serif text-xs font-semibold text-[#5C3D1E]/55"
+                  className="mt-2 font-serif text-xs font-semibold text-[#1C1510]/55"
                   aria-hidden="true"
                 >
                   0{idx + 1}
                 </span>
-                <h4 className="mt-1 font-serif text-lg leading-snug font-semibold text-[#5C3D1E]">
+                <h4 className="mt-1 font-serif text-lg leading-snug font-semibold text-[#1C1510]">
                   {item.title}
                 </h4>
                 <p className="mt-2 text-xs leading-relaxed text-[#4B5563] sm:text-sm">

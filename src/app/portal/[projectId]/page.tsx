@@ -67,7 +67,7 @@ async function ProjectContent({
         href={ask}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-bold text-[#1F140A] hover:bg-[#1EBE5B]"
+        className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-bold text-[#120D0A] hover:bg-[#1EBE5B]"
       >
         <MessageCircle className="h-4 w-4" aria-hidden="true" />
         Tanya tim via WhatsApp

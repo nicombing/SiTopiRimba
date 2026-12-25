@@ -8,7 +8,7 @@ interface BrandMarkProps {
 export function BrandMark({ className = "h-9 w-9" }: BrandMarkProps) {
   return (
     <span
-      className={`relative inline-block overflow-hidden rounded-[10px] border border-[#5C3D1E]/25 bg-[#F4F2EA] shadow-xs ${className}`}
+      className={`relative inline-block overflow-hidden rounded-[10px] border border-[#1C1510]/25 bg-[#FAF7F2] shadow-xs ${className}`}
     >
       <Image
         src="/collection/profil-siluet.jpeg"

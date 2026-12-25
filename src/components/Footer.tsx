@@ -15,7 +15,7 @@ const COVERAGE_AREAS = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#2F1E0E] text-[#EAE4D7]">
+    <footer className="bg-[#120D0A] text-[#F1EAE0]">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand Column */}
@@ -23,15 +23,15 @@ export function Footer() {
             <div className="flex items-center gap-3">
               <BrandMark className="h-10 w-10 shrink-0" />
               <div>
-                <p className="font-serif text-lg font-semibold text-[#F4F2EA]">
+                <p className="font-serif text-lg font-semibold text-[#FAF7F2]">
                   SiTopiRimba
                 </p>
-                <p className="text-xs tracking-wider text-[#C8B69E] uppercase">
+                <p className="text-xs tracking-wider text-[#DFBC94] uppercase">
                   Dari Hutan ke Cangkir
                 </p>
               </div>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#EAE4D7]/80">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#F1EAE0]/80">
               Layanan survei, rehabilitasi, dan pendampingan pengelolaan kebun
               kopi pegunungan berkelanjutan berbasis di Jawa Barat.
             </p>
@@ -39,7 +39,7 @@ export function Footer() {
 
           {/* Coverage Areas */}
           <div className="md:col-span-4">
-            <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-widest text-[#C8B69E] uppercase">
+            <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-widest text-[#DFBC94] uppercase">
               <MapPin className="h-3.5 w-3.5 text-[#25D366]" aria-hidden="true" />
               <span>Area Layanan Survei &amp; Lapangan</span>
             </h3>
@@ -47,30 +47,30 @@ export function Footer() {
               {COVERAGE_AREAS.map((area) => (
                 <li
                   key={area}
-                  className="rounded-full border border-[#F4F2EA]/15 bg-[#5C3D1E]/70 px-3 py-1 text-xs font-medium text-[#EAE4D7]"
+                  className="rounded-full border border-[#FAF7F2]/15 bg-[#1C1510]/70 px-3 py-1 text-xs font-medium text-[#F1EAE0]"
                 >
                   {area}
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-[#EAE4D7]/65">
+            <p className="mt-3 text-xs text-[#F1EAE0]/65">
               Di luar area survei? Tersedia Kelas &amp; Modul SOP Jarak Jauh.
             </p>
           </div>
 
           {/* Direct Contact */}
           <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold tracking-widest text-[#C8B69E] uppercase">
+            <h3 className="text-xs font-semibold tracking-widest text-[#DFBC94] uppercase">
               Mulai Konsultasi
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#EAE4D7]/80">
+            <p className="mt-3 text-sm leading-relaxed text-[#F1EAE0]/80">
               Ngobrol 15 menit gratis untuk diagnosa awal kondisi kebun Anda.
             </p>
             <a
               href={DEFAULT_ASSESSMENT_WA_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-[#1F140A] transition-colors hover:bg-[#1EBE5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4F2EA]"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-[#120D0A] transition-colors hover:bg-[#1EBE5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FAF7F2]"
             >
               <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Hubungi via WhatsApp</span>
@@ -78,28 +78,28 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#F4F2EA]/12 pt-6 pb-16 text-xs text-[#EAE4D7]/60 sm:flex-row md:pb-0">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#FAF7F2]/12 pt-6 pb-16 text-xs text-[#F1EAE0]/60 sm:flex-row md:pb-0">
           <p>
             © 2026 SiTopiRimba — Dari Hutan ke Cangkir. Seluruh hak cipta
             dilindungi.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <Link href="/about" className="hover:text-[#F4F2EA]">
+            <Link href="/about" className="hover:text-[#FAF7F2]">
               Tentang Kami
             </Link>
-            <Link href="/#masalah-kebun" className="hover:text-[#F4F2EA]">
+            <Link href="/#masalah-kebun" className="hover:text-[#FAF7F2]">
               Masalah Kebun
             </Link>
-            <Link href="/#cara-kerja" className="hover:text-[#F4F2EA]">
+            <Link href="/#cara-kerja" className="hover:text-[#FAF7F2]">
               Cara Kerja
             </Link>
-            <Link href="/#layanan" className="hover:text-[#F4F2EA]">
+            <Link href="/#layanan" className="hover:text-[#FAF7F2]">
               Layanan
             </Link>
-            <Link href="/#dokumentasi" className="hover:text-[#F4F2EA]">
+            <Link href="/#dokumentasi" className="hover:text-[#FAF7F2]">
               Dokumentasi
             </Link>
-            <Link href="/portal" className="hover:text-[#F4F2EA]">
+            <Link href="/portal" className="hover:text-[#FAF7F2]">
               Portal Klien
             </Link>
           </div>

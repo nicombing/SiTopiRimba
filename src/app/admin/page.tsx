@@ -13,8 +13,8 @@ import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createProject } from "./actions";
 
 const input =
-  "mt-1.5 block w-full rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 px-3 py-2.5 text-sm text-[#1F2937] focus:border-[#5C3D1E] focus:bg-white focus:ring-2 focus:ring-[#5C3D1E]/15 focus:outline-none";
-const label = "block text-sm font-semibold text-[#5C3D1E]";
+  "mt-1.5 block w-full rounded-xl border border-[#1C1510]/20 bg-[#FAF7F2]/60 px-3 py-2.5 text-sm text-[#1F2937] focus:border-[#1C1510] focus:bg-white focus:ring-2 focus:ring-[#1C1510]/15 focus:outline-none";
+const label = "block text-sm font-semibold text-[#1C1510]";
 
 export default function AdminHomePage() {
   if (!isSupabaseConfigured) return <SetupNotice />;
@@ -33,12 +33,12 @@ async function AdminProjects() {
     <div className="space-y-10">
       <section>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-serif text-2xl font-semibold text-[#5C3D1E] sm:text-3xl">
+          <h1 className="font-serif text-2xl font-semibold text-[#1C1510] sm:text-3xl">
             Semua Proyek
           </h1>
           <Link
             href="/marketing"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#5C3D1E]/20 bg-white px-4 py-2 text-xs font-semibold text-[#5C3D1E] transition-colors hover:bg-[#5C3D1E] hover:text-[#F4F2EA]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#1C1510]/20 bg-white px-4 py-2 text-xs font-semibold text-[#1C1510] transition-colors hover:bg-[#1C1510] hover:text-[#FAF7F2]"
           >
             Marketing OS →
           </Link>
@@ -48,12 +48,12 @@ async function AdminProjects() {
             Belum ada proyek. Buat yang pertama di bawah.
           </p>
         ) : (
-          <ul className="mt-5 divide-y divide-[#73502E]/10 overflow-hidden rounded-2xl border border-[#73502E]/12 bg-white">
+          <ul className="mt-5 divide-y divide-[#9E6B3B]/10 overflow-hidden rounded-2xl border border-[#9E6B3B]/12 bg-white">
             {projects.map((p) => (
               <li key={p.id}>
                 <Link
                   href={`/admin/${p.id}`}
-                  className="flex flex-wrap items-center justify-between gap-3 p-4 hover:bg-[#F4F2EA] sm:px-5"
+                  className="flex flex-wrap items-center justify-between gap-3 p-4 hover:bg-[#FAF7F2] sm:px-5"
                 >
                   <div className="min-w-0">
                     <p className="font-medium text-[#1F2937]">{p.plot_name}</p>
@@ -64,7 +64,7 @@ async function AdminProjects() {
                     </p>
                   </div>
                   <div className="text-right text-xs text-[#4B5563]">
-                    <p className="font-semibold text-[#5C3D1E]">
+                    <p className="font-semibold text-[#1C1510]">
                       {SERVICE_LABELS[p.service_type].code} ·{" "}
                       {PROJECT_STATUS_LABELS[p.status]}
                     </p>
@@ -83,7 +83,7 @@ async function AdminProjects() {
       <section aria-labelledby="proyek-baru">
         <h2
           id="proyek-baru"
-          className="font-serif text-xl font-semibold text-[#5C3D1E] sm:text-2xl"
+          className="font-serif text-xl font-semibold text-[#1C1510] sm:text-2xl"
         >
           Proyek Baru
         </h2>
@@ -93,7 +93,7 @@ async function AdminProjects() {
         </p>
         <form
           action={createProject}
-          className="mt-5 grid gap-4 rounded-2xl border border-[#5C3D1E]/15 bg-white p-5 sm:grid-cols-2"
+          className="mt-5 grid gap-4 rounded-2xl border border-[#1C1510]/15 bg-white p-5 sm:grid-cols-2"
         >
           <div>
             <label htmlFor="client_name" className={label}>
@@ -154,13 +154,13 @@ async function AdminProjects() {
                 id="service_type"
                 name="service_type"
                 required
-                className="block w-full appearance-none rounded-xl border border-[#5C3D1E]/20 bg-[#F4F2EA]/60 py-2.5 pr-9 pl-3 text-sm text-[#1F2937] focus:border-[#5C3D1E] focus:bg-white focus:ring-2 focus:ring-[#5C3D1E]/15 focus:outline-none"
+                className="block w-full appearance-none rounded-xl border border-[#1C1510]/20 bg-[#FAF7F2]/60 py-2.5 pr-9 pl-3 text-sm text-[#1F2937] focus:border-[#1C1510] focus:bg-white focus:ring-2 focus:ring-[#1C1510]/15 focus:outline-none"
               >
                 <option value="1A">1A · Pembibitan &amp; Persiapan Lahan</option>
                 <option value="1B">1B · Perawatan Kebun Sampai Panen</option>
               </select>
               <ChevronDown
-                className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#73502E]"
+                className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#9E6B3B]"
                 aria-hidden="true"
               />
             </div>
@@ -197,7 +197,7 @@ async function AdminProjects() {
           <div className="flex items-end">
             <button
               type="submit"
-              className="w-full rounded-full bg-[#5C3D1E] px-6 py-3 text-sm font-bold text-[#F4F2EA] hover:bg-[#2F1E0E]"
+              className="w-full rounded-full bg-[#1C1510] px-6 py-3 text-sm font-bold text-[#FAF7F2] hover:bg-[#120D0A]"
             >
               Buat Proyek
             </button>
