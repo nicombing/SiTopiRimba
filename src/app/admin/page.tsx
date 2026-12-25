@@ -32,9 +32,17 @@ async function AdminProjects() {
   return (
     <div className="space-y-10">
       <section>
-        <h1 className="font-serif text-2xl font-semibold text-[#1B3B2B] sm:text-3xl">
-          Semua Proyek
-        </h1>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="font-serif text-2xl font-semibold text-[#1B3B2B] sm:text-3xl">
+            Semua Proyek
+          </h1>
+          <Link
+            href="/marketing"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#1B3B2B]/20 bg-white px-4 py-2 text-xs font-semibold text-[#1B3B2B] transition-colors hover:bg-[#1B3B2B] hover:text-[#F8F6F0]"
+          >
+            Marketing OS →
+          </Link>
+        </div>
         {projects.length === 0 ? (
           <p className="mt-4 text-sm text-[#4B5563]">
             Belum ada proyek. Buat yang pertama di bawah.
