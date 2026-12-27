@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { Clock, Trees, ClipboardList } from "lucide-react";
 import { SectionBeans } from "./CoffeeBeanParallax";
+import { Reveal } from "./MotionPrimitives";
 
 const PAIN_POINTS = [
   {
@@ -41,8 +41,9 @@ export function ProblemSection() {
       <SectionBeans variant="roasted-right" />
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.18em] text-[#4A3525] uppercase">
+        <Reveal className="max-w-2xl">
+          <p className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-[#4A3525] uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#4A3525]" aria-hidden="true" />
             Realita Pemilik Lahan Pegunungan
           </p>
           <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#1B3B2B] sm:text-4xl">
@@ -53,44 +54,45 @@ export function ProblemSection() {
             menghadapi tiga kendala yang sama saat mencoba mengelola lahan dari
             jauh.
           </p>
-        </div>
+        </Reveal>
 
-        {/* 3 Clean Editorial Pain-Point Cards */}
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        {/* 3 Organic Editorial Pain-Point Cards */}
+        <div className="mt-11 grid gap-6 md:grid-cols-3">
           {PAIN_POINTS.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <motion.article
-                key={item.number}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="flex flex-col justify-between rounded-2xl border border-[#4A3525]/12 bg-white p-7 shadow-[0_2px_12px_rgba(27,59,43,0.04)] transition-shadow hover:shadow-[0_8px_24px_rgba(27,59,43,0.08)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#1B3B2B]/8 text-[#1B3B2B]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span className="font-serif text-sm font-semibold text-[#4A3525]/60">
-                      {item.number}
-                    </span>
+              <Reveal key={item.number} delay={idx * 0.07} className="h-full">
+                <article className="organic-card group relative flex h-full flex-col justify-between overflow-hidden border border-[#4A3525]/12 bg-white p-7">
+                  {/* Subtle organic top forest-to-sand hairline */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-0 right-0 left-0 h-1 origin-left scale-x-35 bg-gradient-to-r from-[#1B3B2B] via-[#25D366] to-[#C8B69E] transition-transform duration-300 group-hover:scale-x-100"
+                  />
+
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1B3B2B]/8 text-[#1B3B2B] transition-colors duration-200 group-hover:bg-[#1B3B2B] group-hover:text-[#F8F6F0]">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="font-serif text-2xl font-semibold text-[#4A3525]/25 transition-colors duration-200 group-hover:text-[#4A3525]/55">
+                        {item.number}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-6 font-serif text-xl font-semibold text-[#1B3B2B]">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-relaxed text-[#1F2937] sm:text-[15px]">
+                      {item.description}
+                    </p>
                   </div>
 
-                  <h3 className="mt-6 font-serif text-xl font-semibold text-[#1B3B2B]">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-relaxed text-[#1F2937] sm:text-[15px]">
-                    {item.description}
+                  <p className="mt-6 border-t border-[#4A3525]/10 pt-4 text-xs leading-relaxed text-[#4B5563]">
+                    {item.note}
                   </p>
-                </div>
-
-                <p className="mt-6 border-t border-[#4A3525]/10 pt-4 text-xs leading-relaxed text-[#4B5563]">
-                  {item.note}
-                </p>
-              </motion.article>
+                </article>
+              </Reveal>
             );
           })}
         </div>

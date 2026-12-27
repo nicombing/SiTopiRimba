@@ -6,10 +6,14 @@
   --forest-deep: #1B3B2B;
   --forest-ink: #11261C;
   --earth-brown: #4A3525;
+  --sand-warm: #C8B69E;
   --charcoal: #1F2937;
   --muted-slate: #4B5563;
   --whatsapp: #25D366;
   --whatsapp-hover: #1EBE5B;
+  --organic-radius: 24px;
+  --shadow-organic: 0 10px 34px rgba(17, 38, 28, 0.08);
+  --shadow-organic-hover: 0 18px 44px rgba(17, 38, 28, 0.14);
 }
 
 @theme inline {
@@ -18,6 +22,7 @@
   --color-forest: #1B3B2B;
   --color-forest-dark: #11261C;
   --color-earth: #4A3525;
+  --color-sand: #C8B69E;
   --color-charcoal: #1F2937;
   --color-whatsapp: #25D366;
   --color-whatsapp-hover: #1EBE5B;
@@ -27,7 +32,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.25rem;
 }
 
 body {
@@ -36,20 +41,85 @@ body {
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
-/* Subtle organic topographic contour overlay */
+/* Remove 300ms tap delay on mobile interactive elements */
+a,
+button,
+input,
+label,
+[role="button"],
+[role="radio"],
+[role="tab"] {
+  touch-action: manipulation;
+}
+
+/* Subtle organic topographic contour & highland warmth overlay */
 .topo-pattern {
-  background-image: radial-gradient(
-      ellipse 80% 60% at 20% 30%,
-      rgba(27, 59, 43, 0.045) 0%,
+  background-image:
+    radial-gradient(
+      ellipse 78% 58% at 16% 24%,
+      rgba(27, 59, 43, 0.055) 0%,
       transparent 70%
     ),
     radial-gradient(
-      ellipse 60% 50% at 85% 75%,
-      rgba(74, 53, 37, 0.04) 0%,
-      transparent 70%
+      ellipse 62% 52% at 86% 78%,
+      rgba(74, 53, 37, 0.045) 0%,
+      transparent 72%
+    ),
+    repeating-radial-gradient(
+      circle at 85% 15%,
+      transparent 0,
+      transparent 34px,
+      rgba(27, 59, 43, 0.022) 34px,
+      rgba(27, 59, 43, 0.022) 35px
     );
+}
+
+/* Subtle dark forest botanical mesh for deep-green editorial surfaces */
+.forest-sheen {
+  background-image:
+    radial-gradient(
+      ellipse 65% 50% at 12% 15%,
+      rgba(37, 211, 102, 0.12) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 92% 85%,
+      rgba(200, 182, 158, 0.14) 0%,
+      transparent 68%
+    );
+}
+
+/* Organic card hover lift without layout shift */
+.organic-card {
+  border-radius: var(--organic-radius);
+  box-shadow: var(--shadow-organic);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.organic-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-organic-hover);
+}
+
+/* Gentle floating drift for decorative mist/ambient highlights */
+@keyframes mistFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -10px, 0) scale(1.03);
+  }
+}
+
+.animate-mist {
+  animation: mistFloat 14s ease-in-out infinite;
 }
 
 /* Ensure custom styled selects never render duplicate native carets */
@@ -64,6 +134,12 @@ select.appearance-none {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-mist {
+    animation: none !important;
+  }
+  .organic-card:hover {
+    transform: none;
   }
 }
 

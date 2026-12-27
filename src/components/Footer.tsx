@@ -13,9 +13,24 @@ const COVERAGE_AREAS = [
   "Jabodetabek",
 ];
 
+const FOOTER_LINKS = [
+  { href: "/about", label: "Tentang Kami" },
+  { href: "/#masalah-kebun", label: "Masalah Kebun" },
+  { href: "/#cara-kerja", label: "Cara Kerja" },
+  { href: "/#layanan", label: "Layanan" },
+  { href: "/#dokumentasi", label: "Dokumentasi" },
+  { href: "/portal", label: "Portal Klien" },
+];
+
 export function Footer() {
   return (
-    <footer className="bg-[#11261C] text-[#EFECE3]">
+    <footer className="relative bg-[#11261C] text-[#EFECE3]">
+      {/* Subtle forest-to-emerald hairline accent */}
+      <div
+        aria-hidden="true"
+        className="h-px w-full bg-gradient-to-r from-transparent via-[#25D366]/45 to-transparent"
+      />
+
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand Column */}
@@ -70,7 +85,7 @@ export function Footer() {
               href={DEFAULT_ASSESSMENT_WA_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-[#11261C] transition-colors hover:bg-[#1EBE5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8F6F0]"
+              className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-[#11261C] transition-all hover:-translate-y-0.5 hover:bg-[#1EBE5B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F8F6F0]"
             >
               <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Hubungi via WhatsApp</span>
@@ -78,31 +93,25 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#F8F6F0]/12 pt-6 pb-16 text-xs text-[#EFECE3]/60 sm:flex-row md:pb-0">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#F8F6F0]/12 pt-5 pb-16 text-xs text-[#EFECE3]/70 sm:flex-row md:pb-0">
           <p>
             © 2026 SiTopiRimba — Dari Hutan ke Cangkir. Seluruh hak cipta
             dilindungi.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-            <Link href="/about" className="hover:text-[#F8F6F0]">
-              Tentang Kami
-            </Link>
-            <Link href="/#masalah-kebun" className="hover:text-[#F8F6F0]">
-              Masalah Kebun
-            </Link>
-            <Link href="/#cara-kerja" className="hover:text-[#F8F6F0]">
-              Cara Kerja
-            </Link>
-            <Link href="/#layanan" className="hover:text-[#F8F6F0]">
-              Layanan
-            </Link>
-            <Link href="/#dokumentasi" className="hover:text-[#F8F6F0]">
-              Dokumentasi
-            </Link>
-            <Link href="/portal" className="hover:text-[#F8F6F0]">
-              Portal Klien
-            </Link>
-          </div>
+          <nav
+            aria-label="Navigasi Footer"
+            className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1"
+          >
+            {FOOTER_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="inline-flex min-h-[44px] items-center rounded-lg px-2.5 transition-colors hover:text-[#F8F6F0]"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
         </div>
       </div>
     </footer>

@@ -1,74 +1,93 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 
 export type BeanVariant =
   | "roasted-right"
-  | "green-left"
-  | "roasted-left"
   | "green-right"
-  | "mixed";
+  | "roasted-bottom-right"
+  | "green-bottom-right"
+  | "outer-gutters";
 
 interface BeanConfig {
   src: string;
   positionClass: string;
   yRange: [number, number];
   rotateRange: [number, number];
+  scaleRange: [number, number];
   opacityClass: string;
 }
 
+/**
+ * Gutter-safe placements:
+ * Positioned strictly outside the centered max-w-6xl reading column (xl+ viewports)
+ * or tucked along right-side open space opposite left-aligned headings so beans
+ * NEVER overlap section titles, badges, or cards.
+ */
 const VARIANT_CONFIGS: Record<BeanVariant, BeanConfig[]> = {
   "roasted-right": [
     {
       src: "/images/roasted-beans.webp",
-      positionClass: "top-6 -right-12 w-48 lg:right-[-28px] lg:w-64",
-      yRange: [-45, 55],
-      rotateRange: [-12, 16],
-      opacityClass: "opacity-35 lg:opacity-50",
-    },
-  ],
-  "green-left": [
-    {
-      src: "/images/green-beans.webp",
-      positionClass: "top-10 -left-14 w-48 lg:left-[-28px] lg:w-60",
-      yRange: [50, -50],
-      rotateRange: [14, -14],
-      opacityClass: "opacity-35 lg:opacity-50",
-    },
-  ],
-  "roasted-left": [
-    {
-      src: "/images/roasted-beans.webp",
-      positionClass: "bottom-8 -left-12 w-44 lg:left-[-24px] lg:w-60",
-      yRange: [40, -55],
-      rotateRange: [-18, 12],
-      opacityClass: "opacity-30 lg:opacity-45",
+      positionClass: "top-6 -right-14 w-44 xl:-right-8 xl:w-52 2xl:right-2 2xl:w-56",
+      yRange: [-34, 48],
+      rotateRange: [-10, 14],
+      scaleRange: [0.96, 1.04],
+      opacityClass: "opacity-30 xl:opacity-45",
     },
   ],
   "green-right": [
     {
       src: "/images/green-beans.webp",
-      positionClass: "top-12 -right-12 w-48 lg:right-[-26px] lg:w-60",
-      yRange: [-35, 55],
-      rotateRange: [18, -10],
-      opacityClass: "opacity-35 lg:opacity-50",
+      positionClass: "top-8 -right-14 w-44 xl:-right-8 xl:w-52 2xl:right-2 2xl:w-56",
+      yRange: [44, -40],
+      rotateRange: [12, -14],
+      scaleRange: [0.95, 1.04],
+      opacityClass: "opacity-30 xl:opacity-45",
     },
   ],
-  mixed: [
+  "roasted-bottom-right": [
+    {
+      src: "/images/roasted-beans.webp",
+      positionClass: "bottom-8 -right-14 w-44 xl:-right-8 xl:w-52 2xl:right-2 2xl:w-56",
+      yRange: [38, -46],
+      rotateRange: [-16, 10],
+      scaleRange: [0.96, 1.03],
+      opacityClass: "opacity-28 xl:opacity-42",
+    },
+  ],
+  "green-bottom-right": [
     {
       src: "/images/green-beans.webp",
-      positionClass: "top-8 -left-14 w-44 lg:left-[-28px] lg:w-56",
-      yRange: [40, -45],
-      rotateRange: [-10, 18],
-      opacityClass: "opacity-30 lg:opacity-45",
+      positionClass: "bottom-8 -right-16 w-44 xl:-right-10 xl:w-52 2xl:right-0 2xl:w-56",
+      yRange: [-36, 44],
+      rotateRange: [14, -12],
+      scaleRange: [0.96, 1.03],
+      opacityClass: "opacity-28 xl:opacity-42",
+    },
+  ],
+  "outer-gutters": [
+    {
+      src: "/images/green-beans.webp",
+      positionClass: "top-8 -right-14 w-44 xl:-right-8 xl:w-52 2xl:right-2 2xl:w-56",
+      yRange: [-32, 44],
+      rotateRange: [-10, 14],
+      scaleRange: [0.95, 1.04],
+      opacityClass: "opacity-28 xl:opacity-42",
     },
     {
       src: "/images/roasted-beans.webp",
-      positionClass: "bottom-10 -right-14 w-48 lg:right-[-28px] lg:w-60",
-      yRange: [-40, 50],
+      positionClass: "bottom-12 -left-24 hidden w-44 2xl:block 2xl:-left-8 2xl:w-52",
+      yRange: [42, -38],
       rotateRange: [12, -16],
-      opacityClass: "opacity-30 lg:opacity-45",
+      scaleRange: [0.96, 1.04],
+      opacityClass: "opacity-35",
     },
   ],
 };
@@ -85,8 +104,14 @@ function ParallaxBean({
     target: targetRef,
     offset: ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], config.yRange);
-  const rotate = useTransform(scrollYProgress, [0, 1], config.rotateRange);
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 26,
+    mass: 0.4,
+  });
+  const y = useTransform(smooth, [0, 1], config.yRange);
+  const rotate = useTransform(smooth, [0, 1], config.rotateRange);
+  const scale = useTransform(smooth, [0, 1], config.scaleRange);
 
   return (
     <motion.img
@@ -94,16 +119,16 @@ function ParallaxBean({
       alt=""
       loading="lazy"
       decoding="async"
-      style={prefersReduced ? undefined : { y, rotate }}
+      style={prefersReduced ? undefined : { y, rotate, scale }}
       className={`pointer-events-none absolute select-none will-change-transform ${config.positionClass} ${config.opacityClass}`}
     />
   );
 }
 
 /**
- * Per-section transparent WebP coffee bean parallax layer.
- * Mount directly inside a `relative overflow-hidden` light section and keep
- * foreground content inside `relative z-10` so beans never cover text or cards.
+ * Per-section transparent WebP coffee bean parallax layer for LIGHT sections only.
+ * Mount directly inside a `relative overflow-hidden` light cream/stone section and
+ * keep foreground content inside `relative z-10`.
  */
 export function SectionBeans({ variant }: { variant: BeanVariant }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -112,7 +137,7 @@ export function SectionBeans({ variant }: { variant: BeanVariant }) {
   return (
     <div
       ref={ref}
-      className="no-print pointer-events-none absolute inset-0 z-0 hidden overflow-hidden md:block"
+      className="no-print pointer-events-none absolute inset-0 z-0 hidden overflow-hidden lg:block"
       aria-hidden="true"
     >
       {configs.map((config, idx) => (
