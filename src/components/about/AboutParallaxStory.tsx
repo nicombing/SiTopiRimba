@@ -428,6 +428,8 @@ function ChapterManagement() {
 
                 <Link
                   href="/portal/login"
+                  rel="nofollow"
+                  prefetch={false}
                   className="no-print mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#1B3B2B] px-5 py-3 text-xs font-bold text-[#F8F6F0] transition-all hover:bg-[#11261C]"
                 >
                   <span>Buka Demo Portal Klien</span>

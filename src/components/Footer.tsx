@@ -19,7 +19,7 @@ const FOOTER_LINKS = [
   { href: "/#cara-kerja", label: "Cara Kerja" },
   { href: "/#layanan", label: "Layanan" },
   { href: "/#dokumentasi", label: "Dokumentasi" },
-  { href: "/portal", label: "Portal Klien" },
+  { href: "/portal", label: "Portal Klien", nofollow: true },
 ];
 
 export function Footer() {
@@ -106,6 +106,8 @@ export function Footer() {
               <Link
                 key={link.href}
                 href={link.href}
+                rel={link.nofollow ? "nofollow" : undefined}
+                prefetch={link.nofollow ? false : undefined}
                 className="inline-flex min-h-[44px] items-center rounded-lg px-2.5 transition-colors hover:text-[#F8F6F0]"
               >
                 {link.label}

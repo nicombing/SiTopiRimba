@@ -244,6 +244,8 @@ export function ProfileSection() {
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <Link
                     href="/portal/login"
+                    rel="nofollow"
+                    prefetch={false}
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-xs font-bold text-[#11261C] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#1EBE5B]"
                   >
                     <span>Lihat Portal Klien</span>
